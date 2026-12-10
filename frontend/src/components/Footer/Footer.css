@@ -1,0 +1,117 @@
+.footer {
+  background: #123559; /* #0B2239 */
+  color: #cbd5e1;
+  margin-top: 4rem;
+  padding-top: 3rem;
+}
+.footer a {
+  color: #cbd5e1;
+  transition: color var(--transition);
+}
+.footer a:hover {
+  color: var(--orange);
+}
+
+/* Partie supérieure */
+.footer-haut {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.footer-logo-image {
+  width: 300px;
+  height: auto;
+}
+.footer-slogan {
+  color: var(--blanc);
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+.footer-texte {
+  margin-top: 0.25rem;
+  max-width: 480px;
+}
+.footer-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.footer .btn-primary,
+.footer .btn-primary:hover,
+.footer .btn-whatsapp,
+.footer .btn-whatsapp:hover {
+  color: var(--blanc);
+}
+.btn-whatsapp {
+  background: #25d366;
+}
+.btn-whatsapp:hover {
+  background: #1ebe5b;
+}
+
+
+.footer-colonnes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding: 2rem 0;
+}
+.footer-colonnes h3 {
+  color: var(--blanc);
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+}
+.footer-colonnes li {
+  margin-bottom: 0.5rem;
+}
+.footer-contact li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+.footer-contact svg {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: var(--orange);
+}
+
+/* Partie inférieure */
+.footer-bas {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.9rem;
+}
+.footer-reseaux {
+  display: flex;
+  gap: 1rem;
+}
+
+@media (min-width: 600px) {
+  .footer-colonnes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .footer-haut,
+  .footer-bas {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-colonnes {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

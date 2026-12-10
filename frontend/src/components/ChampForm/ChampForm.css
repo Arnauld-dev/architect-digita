@@ -1,0 +1,16 @@
+.champ-form { display: block; }
+.champ-erreur,
+.champ-icone .champ-erreur { border-color: #dc2626; }
+.champ-icone .champ-erreur:focus { box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15); border-color: #dc2626; }
+.champ-message { display: block; margin-top: 0.3rem; color: #b91c1c; font-size: 0.82rem; }
+.champ-aide { display: block; margin-top: 0.3rem; color: var(--gris-texte); font-size: 0.82rem; }
+
+/* Indicateur de force du mot de passe */
+.force { margin-top: 0.4rem; }
+.force-barre { display: flex; gap: 4px; }
+.force-barre span { flex: 1; height: 5px; border-radius: 3px; background: #e2e8f0; }
+.force-1 span:nth-child(-n+1) { background: #dc2626; }
+.force-2 span:nth-child(-n+2) { background: var(--orange); }
+.force-3 span:nth-child(-n+3) { background: #eab308; }
+.force-4 span:nth-child(-n+4) { background: #16a34a; }
+.force-texte { display: block; margin-top: 0.25rem; font-size: 0.8rem; color: var(--gris-texte); }

@@ -1,0 +1,42 @@
+.carte-icone {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #e6f2fa;
+  color: var(--bleu);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+.carte h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+.carte-texte {
+  color: var(--gris-texte);
+  margin-bottom: 1rem;
+  flex: 1;
+}
+.carte-details {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--gris-clair);
+  font-size: 0.95rem;
+}
+.lien-fleche,
+.lien-bouton {
+  font-weight: 600;
+  color: var(--bleu);
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  text-align: left;
+}
+.lien-fleche:hover,
+.lien-bouton:hover {
+  color: var(--orange);
+}

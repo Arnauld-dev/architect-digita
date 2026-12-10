@@ -1,0 +1,138 @@
+/* ===== Barre ===== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--blanc);
+  transition: box-shadow var(--transition);
+  border-bottom: 5px solid var(--gris-clair);
+}
+.header-defile { box-shadow: var(--ombre); }
+
+.header .container { max-width: 1400px; }
+.header-interieur {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80px;
+  gap: 1rem;
+}
+.logo { flex-shrink: 0; display: flex; align-items: center; }
+
+/* ===== Mobile et tablette : menu déroulant ===== */
+.nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--blanc);
+  padding: 1rem;
+  box-shadow: var(--ombre);
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+}
+.nav-ouvert { display: block; }
+
+.nav-liens { display: flex; flex-direction: column; }
+.nav-lien {
+  display: block;
+  padding: 0.75rem 0.25rem;
+  color: var(--texte-fonce);
+  font-weight: 600;
+  border-bottom: 1px solid var(--gris-clair);
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+.nav-lien:hover,
+.nav-lien.active { color: var(--bleu); }
+
+.nav-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.nav-tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--texte-fonce);
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+.nav-tel svg { color: var(--orange); }
+.nav-tel:hover { color: var(--bleu); }
+
+.btn-connexion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.2rem;
+  white-space: nowrap;
+}
+
+/* Loupe + hamburger à droite (mobile) */
+.header-outils { display: flex; align-items: center; gap: 0.25rem; }
+.rech-bureau { display: none; }
+.rech-mobile { display: flex; }
+
+.burger {
+  background: none;
+  border: none;
+  color: var(--texte-fonce);
+  cursor: pointer;
+  display: flex;
+  padding: 0.25rem;
+}
+
+/* ===== Ordinateur (1200 px et plus) : tout sur UNE ligne ===== */
+@media (min-width: 1200px) {
+  .burger,
+  .rech-mobile { display: none; }
+  .rech-bureau { display: flex; }
+
+  .nav {
+    display: flex;
+    flex: 1;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    position: static;
+    padding: 0;
+    box-shadow: none;
+    max-height: none;
+    overflow: visible;
+    background: transparent;
+  }
+
+  .nav-liens {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+  .nav-lien {
+    padding: 0.5rem 0.6rem;
+    border-bottom: 3px solid transparent;
+    font-size: 0.92rem;
+  }
+  .nav-lien.active { border-bottom-color: var(--orange); }
+
+  .nav-actions {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: nowrap;
+    margin-top: 0;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+}
+
+/* Entre 1200 et 1399 px : pas assez de place, le téléphone passe de côté */
+@media (min-width: 1200px) and (max-width: 1399px) {
+  .nav-tel { display: none; }
+}

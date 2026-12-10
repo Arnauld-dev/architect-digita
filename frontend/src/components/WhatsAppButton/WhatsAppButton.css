@@ -1,0 +1,19 @@
+.whatsapp-flottant {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 90;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366; /* vert officiel de WhatsApp */
+  color: var(--blanc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: transform var(--transition);
+}
+.whatsapp-flottant:hover {
+  transform: scale(1.08);
+}

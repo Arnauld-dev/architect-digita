@@ -1,0 +1,77 @@
+.shop-bandeau {
+   /* vert du modèle. Couleur de la marque : var(--bleu) */
+  --bouton: #f5c518;  /* jaune du modèle. Couleur de la marque : var(--orange) */
+  background: var(--bleu);
+  color: var(--blanc);
+  padding-top: 3rem;
+  overflow: hidden;
+}
+
+.shop-grille {
+  display: grid;
+  gap: 1.5rem;
+  align-items: end;
+}
+
+.shop-texte {
+  padding-bottom: 2.5rem;
+}
+.shop-texte h1 {
+  color: var(--blanc);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.1;
+  margin-bottom: 0.75rem;
+}
+.shop-texte p {
+  font-size: 1.1rem;
+  opacity: 0.95;
+  margin-bottom: 1.75rem;
+}
+
+.shop-bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.6rem;
+  background: var(--bouton);
+  color: #1e293b;
+  font-weight: 700;
+  border-radius: var(--rayon);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.shop-bouton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Photo alignée en bas de la bannière */
+.shop-visuel img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  object-position: bottom;
+}
+.shop-visuel-vide {
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: var(--rayon) var(--rayon) 0 0;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 860px) {
+  .shop-bandeau {
+    padding-top: 4rem;
+  }
+  .shop-grille {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+  }
+  .shop-texte {
+    padding-bottom: 4rem;
+  }
+}

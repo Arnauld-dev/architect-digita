@@ -1,0 +1,94 @@
+.services-page {
+  padding: 3rem 0 4rem;
+}
+.services-grille {
+  display: grid;
+  gap: 2.5rem;
+}
+
+/* Colonne de gauche */
+.services-etiquette {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--gris-texte);
+  margin-bottom: 0.9rem;
+}
+.services-trait {
+  width: 28px;
+  height: 1px;
+  background: var(--gris-texte);
+}
+.services-intro h1 {
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+.services-intro h1 span {
+  color: var(--orange);
+}
+.services-texte {
+  color: var(--gris-texte);
+  margin-bottom: 1.25rem;
+}
+.services-lien {
+  font-weight: 600;
+  color: var(--bleu);
+}
+.services-lien:hover {
+  color: var(--orange);
+}
+
+/* Liste : 1 colonne mobile, 2 tablette, 3 ordinateur */
+.services-liste {
+  display: grid;
+  gap: 1.75rem 1.5rem;
+  grid-template-columns: 1fr;
+}
+.service-item {
+  display: flex;
+  gap: 0.9rem;
+  align-items: flex-start;
+}
+.service-icone {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: var(--gris-clair);
+  color: var(--gris-texte);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition), color var(--transition);
+}
+.service-item:hover .service-icone {
+  background: var(--bleu);
+  color: var(--blanc);
+}
+.service-item h2 {
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+.service-item p {
+  font-size: 0.85rem;
+  color: var(--gris-texte);
+  line-height: 1.5;
+}
+
+@media (min-width: 640px) {
+  .services-liste { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 992px) {
+  .services-grille {
+    grid-template-columns: 280px 1fr;
+    gap: 3rem;
+  }
+  .services-intro {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+  }
+  .services-liste { grid-template-columns: repeat(3, 1fr); }
+}

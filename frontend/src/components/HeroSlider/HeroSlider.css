@@ -1,0 +1,160 @@
+/* Bannière pleine largeur */
+.banniere-slider {
+  position: relative;
+  width: 100%;
+  height: clamp(420px, 70vh, 700px);
+  background: var(--bleu-nuit); /* affiché tant qu'une photo manque */
+  overflow: hidden;
+}
+
+/* Slides empilées : seule la slide active est visible (fondu) */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0.8s;
+}
+.slide-active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+}
+
+.slide-fond {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Voile sombre : plus foncé à gauche, là où se trouve le texte */
+.slide-voile {
+  position: absolute;
+  inset: 0;
+  background: rgba(11, 34, 57, 0.45);
+}
+
+/* Texte à gauche */
+.slide-contenu {
+  position: relative;
+  z-index: 2;
+  /* on laisse la place aux flèches de chaque côté */
+  padding-left: 4rem;
+  padding-right: 4rem;
+}
+.slide-texte {
+  max-width: 640px;
+  text-align: left;
+}
+.slide-texte h1,
+.slide-texte h2 {
+  color: var(--blanc);
+  font-size: clamp(1.9rem, 5vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.slide-texte p {
+  color: var(--blanc);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  margin-bottom: 1.5rem;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+.slide-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Flèches rondes à contour blanc */
+.fleche {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--blanc);
+  border-radius: 50%;
+  background: rgba(11, 34, 57, 0.5);
+  color: var(--blanc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+.fleche:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+.fleche-gauche { left: 0.75rem; }
+.fleche-droite { right: 0.75rem; }
+
+/* Points en bas */
+.points {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.point {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--blanc);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: background var(--transition), border-color var(--transition);
+}
+.point:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+.point-actif {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+/* Petits écrans : flèches plus discrètes pour ne pas couvrir le texte */
+@media (max-width: 600px) {
+  .slide-contenu {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .fleche {
+    width: 36px;
+    height: 36px;
+    top: auto;
+    bottom: 0.9rem;
+    transform: none;
+  }
+  .fleche-gauche { left: 1rem; }
+  .fleche-droite { right: 1rem; }
+}
+
+@media (min-width: 992px) {
+  .fleche {
+    width: 56px;
+    height: 56px;
+  }
+  .fleche-gauche { left: 1.5rem; }
+  .fleche-droite { right: 1.5rem; }
+  .slide-contenu {
+    padding-left: 6rem;
+    padding-right: 6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide { transition: none; }
+}

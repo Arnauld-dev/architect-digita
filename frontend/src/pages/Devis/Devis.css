@@ -1,0 +1,33 @@
+.formulaire-carte {
+  max-width: 680px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1.1rem;
+  background: var(--blanc);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(11, 34, 57, 0.1);
+  padding: 2rem 1.5rem;
+}
+.formulaire-carte h2 { font-size: 1.4rem; }
+.formulaire-ligne { display: grid; gap: 1.1rem; }
+@media (min-width: 640px) {
+  .formulaire-ligne { grid-template-columns: 1fr 1fr; }
+  .formulaire-carte { padding: 2.5rem; }
+}
+
+/* Ces classes existent dans AuthLayout.css, mais ce fichier n'est chargé que sur les pages de connexion */
+.formulaire-carte .auth-label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; }
+.formulaire-carte .champ-icone { position: relative; }
+.formulaire-carte .champ-icone > svg { position: absolute; left: 0.9rem; top: 50%; transform: translateY(-50%); color: var(--gris-texte); pointer-events: none; }
+.formulaire-carte .champ-icone .champ { width: 100%; padding: 0.8rem 0.9rem 0.8rem 2.7rem; border: 1px solid #cbd5e1; background: var(--blanc); }
+.champ-plein { width: 100%; padding: 0.8rem 0.9rem; border: 1px solid #cbd5e1; background: var(--blanc); }
+.formulaire-carte .champ:focus { outline: none; border-color: var(--bleu); box-shadow: 0 0 0 3px rgba(8, 117, 185, 0.15); }
+textarea.champ-plein { resize: vertical; min-height: 120px; }
+
+.formulaire-carte .auth-bouton {
+  width: 100%; padding: 0.85rem 1.5rem; border: none; border-radius: var(--rayon);
+  background: var(--orange); color: var(--blanc); font-family: inherit; font-weight: 600;
+  font-size: 1rem; cursor: pointer; transition: background var(--transition);
+}
+.formulaire-carte .auth-bouton:hover { background: #d85a15; }
+.formulaire-carte .auth-bouton:disabled { background: #cbd5e1; color: var(--gris-texte); cursor: not-allowed; }

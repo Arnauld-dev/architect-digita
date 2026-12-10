@@ -1,0 +1,21 @@
+.retour-haut {
+  position: fixed;
+  right: 1rem;
+  bottom: 5rem; /* 1rem + 56px (WhatsApp) + marge */
+  z-index: 90;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: var(--bleu);
+  color: var(--blanc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--ombre);
+  transition: background var(--transition);
+}
+.retour-haut:hover {
+  background: var(--bleu-nuit);
+}

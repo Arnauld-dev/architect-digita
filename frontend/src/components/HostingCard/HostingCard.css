@@ -1,0 +1,68 @@
+.carte-heberg {
+  display: flex;
+  flex-direction: column;
+  background: var(--blanc);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+.carte-heberg:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--ombre);
+}
+
+.heberg-nom {
+  text-align: center;
+  font-size: 1.1rem;
+  padding: 1.1rem 1rem;
+}
+.heberg-nom .badge-exemple {
+  margin: 0 0 0 0.5rem;
+}
+
+.heberg-prix {
+  background: var(--bleu);
+  color: var(--blanc);
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding: 1rem;
+}
+
+.heberg-corps {
+  flex: 1;
+  padding: 1.25rem 1.5rem;
+}
+.carac-liste {
+  margin-bottom: 1rem;
+}
+.carac-liste li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 0.6rem;
+  color: var(--gris-texte);
+}
+.carac-liste strong {
+  color: var(--texte-fonce);
+}
+.carac-liste svg {
+  color: var(--bleu);
+  flex-shrink: 0;
+}
+
+.heberg-pied {
+  background: var(--gris-clair);
+  padding: 1.1rem 1.5rem;
+  text-align: center;
+}
+.heberg-pied .btn {
+  width: 100%;
+}
+.heberg-pied .btn:disabled {
+  background: #cbd5e1;
+  border-color: #cbd5e1;
+  color: var(--gris-texte);
+  cursor: not-allowed;
+}

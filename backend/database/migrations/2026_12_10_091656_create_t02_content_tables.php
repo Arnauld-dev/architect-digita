@@ -98,7 +98,7 @@ return new class extends Migration
         Schema::create('quote_requests', function (Blueprint $table) {
             $table->id();
             $table->string('numero', 30)->unique();
-            $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete(); // connexion obligatoire
+            $table->foreignId('user_id')->constrained('users')->restrictOnDelete(); // connexion obligatoire
             $table->string('nom');
             $table->string('email');
             $table->string('telephone', 30);

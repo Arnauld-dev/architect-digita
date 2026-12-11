@@ -1,0 +1,137 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
+use Spatie\Permission\Models\Role;
+
+class UserManagementController extends Controller
+{
+
+/**
+     * Afficher la liste des utilisateurs.
+     */
+    public function index(): JsonResponse
+    {
+        $users = User::with(['roles', 'employee', 'trainer', 'customer'])
+            ->latest()
+            ->paginate(15);
+
+        return response()->json($users);
+    }
+
+    /**
+     * Afficher un utilisateur précis.
+     */
+    public function show(User $user): JsonResponse
+    {
+        return response()->json([
+            'user' => $user->load('roles', 'employee', 'trainer', 'customer'),
+        ]);
+    }
+
+    /**
+     * Créer un compte interne.
+     */
+    public function store(Request $request): JsonResponse
+    {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        $user = DB::transaction(function () use ($data) {
+            return User::create([
+                'name' => $data['name'],
+                'email' => $data['email'],
+                'password' => $data['password'],
+            ]);
+        });
+
+        return response()->json([
+            'message' => 'Compte utilisateur créé avec succès.',
+            'user' => $user,
+        ], 201);
+    }
+
+    /**
+     * Modifier les informations d'un utilisateur.
+     */
+    public function update(Request $request, User $user): JsonResponse
+    {
+        $data = $request->validate([
+            'name' => ['sometimes', 'required', 'string', 'max:255'],
+            'email' => [
+                'sometimes',
+                'required',
+                'email',
+                'max:255',
+                Rule::unique('users', 'email')->ignore($user->id),
+            ],
+        ]);
+
+        $user->update($data);
+
+
+        return response()->json([
+            'message' => 'Utilisateur modifié avec succès.',
+            'user' => $user->fresh()->load('roles'),
+        ]);
+    }
+
+    /**
+ * Afficher les rôles disponibles.
+ */
+public function roles(): JsonResponse
+{
+    $roles = Role::where('guard_name', 'web')
+        ->with('permissions')
+        ->get();
+
+    return response()->json([
+        'roles' => $roles,
+    ]);
+}
+
+/**
+ * Attribuer ou modifier le rôle d'un utilisateur.
+ */
+public function assignRole(Request $request, User $user): JsonResponse
+{
+    $data = $request->validate([
+        'role' => [
+            'required',
+            'string',
+            Rule::exists('roles', 'name')
+                ->where('guard_name', 'web'),
+        ],
+    ]);
+
+    // Empêcher l'attribution du rôle Client
+    // par la gestion des comptes internes.
+    if ($data['role'] === 'Client') {
+        return response()->json([
+            'message' => 'Le rôle Client est réservé aux inscriptions publiques.',
+        ], 422);
+    }
+
+    // Remplacer les anciens rôles par le nouveau rôle.
+    $user->syncRoles([$data['role']]);
+
+    return response()->json([
+        'message' => 'Rôle attribué avec succès.',
+        'user' => $user->fresh()->load('roles', 'roles.permissions'),
+    ]);
+}
+
+
+
+    //
+}

@@ -126,20 +126,21 @@ class RolePermissionSeeder extends Seeder
             'gerer resultats evaluations',
         ]);
 
-        // COMMERCIAL / BOUTIQUE
         Role::findByName('Commercial/Boutique', 'web')->syncPermissions([
-            'voir clients',
-            'voir produits',
-            'creer produits',
-            'modifier produits',
-            'voir services',
-            'voir demandes devis',
-            'traiter demandes devis',
-            'voir commandes',
-            'creer commandes',
-            'modifier commandes',
-            'traiter commandes',
-        ]);
+    'voir clients',
+    'voir produits',
+    'creer produits',
+    'modifier produits',
+    'voir services',
+    'voir demandes devis',
+    'traiter demandes devis',
+    'voir commandes',
+    'creer commandes',
+    'modifier commandes',
+    'traiter commandes',
+    'voir hebergements',
+    'gerer hebergements',
+]);
 
         // RH
         Role::findByName('RH', 'web')->syncPermissions([

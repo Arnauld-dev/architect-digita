@@ -53,8 +53,8 @@
 }
 .service-icone {
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
+  width:25px;
+  height: 25px;
   border-radius: 6px;
   background: var(--gris-clair);
   color: var(--gris-texte);
@@ -63,9 +63,9 @@
   justify-content: center;
   transition: background var(--transition), color var(--transition);
 }
-.service-item:hover .service-icone {
-  background: var(--bleu);
-  color: var(--blanc);
+.service-item .service-icone {
+  background-color: blue;
+  color:white;
 }
 .service-item h2 {
   font-size: 1rem;
@@ -73,7 +73,7 @@
 }
 .service-item p {
   font-size: 0.85rem;
-  color: var(--gris-texte);
+  color: black;
   line-height: 1.5;
 }
 

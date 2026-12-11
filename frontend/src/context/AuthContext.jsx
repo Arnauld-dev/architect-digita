@@ -1,35 +1,95 @@
-import { createContext, useContext, useState, useEffect } from 'react'
+
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+} from 'react'
+
 import api from '../services/api.js'
-import { MODE_DEMO } from '../config/demo.js'
 
 const AuthContext = createContext(null)
 
 export function AuthProvider({ children }) {
   const [utilisateur, setUtilisateur] = useState(null)
-  const [chargement, setChargement] = useState(!MODE_DEMO)
+  const [chargement, setChargement] = useState(true)
 
-  // Au démarrage, on demande à Laravel qui est connecté (Phase 7).
+  // Vérifier si un utilisateur possède déjà un jeton.
   useEffect(() => {
-    if (MODE_DEMO) return
-    api.get('/user')
-      .then((reponse) => setUtilisateur(reponse.data))
-      .catch(() => setUtilisateur(null))
-      .finally(() => setChargement(false))
+    const verifierConnexion = async () => {
+      const token = sessionStorage.getItem('auth_token')
+
+      if (!token) {
+        setChargement(false)
+        return
+      }
+
+      try {
+        const reponse = await api.get('/auth/me')
+        setUtilisateur(reponse.data.user)
+      } catch {
+        sessionStorage.removeItem('auth_token')
+        setUtilisateur(null)
+      } finally {
+        setChargement(false)
+      }
+    }
+
+    verifierConnexion()
   }, [])
 
-  // DÉMO uniquement : fausse connexion pour tester les écrans.
-  const connecterDemo = () => setUtilisateur({ nom: 'Client Démo', email: 'demo@exemple.test' })
-  const deconnecter = () => setUtilisateur(null)
+  // Connexion
+  const connecter = async (identifiants) => {
+    const reponse = await api.post('/auth/login', identifiants)
+
+    sessionStorage.setItem('auth_token', reponse.data.token)
+    setUtilisateur(reponse.data.user)
+
+    return reponse.data
+  }
+
+  // Inscription : créer le compte sans connecter l'utilisateur.
+  const inscrire = async (donnees) => {
+    const reponse = await api.post('/auth/register', donnees)
+
+    return reponse.data
+  }
+
+  // Déconnexion
+  const deconnecter = async () => {
+    try {
+      await api.post('/auth/logout')
+    } catch {
+      // La session locale sera supprimée même si le serveur est indisponible.
+    } finally {
+      sessionStorage.removeItem('auth_token')
+      setUtilisateur(null)
+    }
+  }
+
+  // Actualiser les informations de l'utilisateur.
+  const actualiserUtilisateur = async () => {
+    const reponse = await api.get('/auth/me')
+    setUtilisateur(reponse.data.user)
+    return reponse.data.user
+  }
 
   const valeur = {
     utilisateur,
+    setUtilisateur,
     estConnecte: utilisateur !== null,
     chargement,
-    setUtilisateur,
-    connecterDemo,
+    connecter,
+    inscrire,
     deconnecter,
+    actualiserUtilisateur,
   }
-  return <AuthContext.Provider value={valeur}>{children}</AuthContext.Provider>
+
+  return (
+    <AuthContext.Provider value={valeur}>
+      {children}
+    </AuthContext.Provider>
+  )
 }
 
 export function useAuth() {

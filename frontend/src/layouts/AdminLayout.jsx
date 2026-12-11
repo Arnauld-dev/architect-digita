@@ -1,11 +1,36 @@
-import { Outlet } from 'react-router-dom'
 
-// Layout du back-office, séparé du site public.
-// La barre latérale et le contrôle des permissions viendront en Phase 6.
+import { Outlet, Link, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext.jsx'
+
 function AdminLayout() {
+  const { utilisateur, deconnecter } = useAuth()
+  const navigate = useNavigate()
+
+  const gererDeconnexion = async () => {
+    await deconnecter()
+    navigate('/connexion')
+  }
+
   return (
-    <div>
-      <header className="admin-entete">ARCHITECH DIGITAL : Back-office</header>
+    <div className="admin-layout">
+      <header className="admin-entete">
+        <div className="container">
+          <Link to="/admin">
+            ARCHITECH DIGITAL : Back-office
+          </Link>
+
+          <div>
+            <span>
+              {utilisateur?.name || 'Utilisateur'}
+            </span>
+
+            <button type="button" onClick={gererDeconnexion}>
+              Déconnexion
+            </button>
+          </div>
+        </div>
+      </header>
+
       <main className="container">
         <Outlet />
       </main>

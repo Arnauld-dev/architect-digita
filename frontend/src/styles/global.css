@@ -6,7 +6,7 @@
   --bleu-nuit: #0b2239;
   --blanc: #ffffff;
   --gris-clair: #f5f7fa;
-  --gris-texte: #64748b;
+  --gris-texte: #070707;
   --texte-fonce: #1e293b;
 
   --rayon: 8px;
@@ -22,6 +22,9 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+*{
+  font-family: 'Inter', Arial, sans-serif;
 }
 
 html {
@@ -267,22 +270,27 @@ h4 {
 
 /* Bannière de page */
 .banniere {
-  background: var(--bleu);
+  background-image: url("/image/hebergement/hebergement.jpg");
   color: var(--blanc);
   padding: 3rem 0;
   text-align: center;
+  height: auto;
+  opacity: 0.95 black ;
 }
 
 .banniere h1 {
-  color: var(--blanc);
-  font-size: 2rem;
+  color:white;
+  font-size: 3rem;
   margin-bottom: 0.5rem;
 }
 
 .banniere p {
-  max-width: 640px;
+  max-width: 650px;
   margin: 0 auto;
-  opacity: 0.95;
+   color: var(--blanc);
+   font-size: 20px;
+   font-weight: bolder;
+  
 }
 
 /* Bouton contour blanc (sur fond bleu) */

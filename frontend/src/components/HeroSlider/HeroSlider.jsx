@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { slidesHero } from '../../data/hero.js'
 import './HeroSlider.css'
 
-const DELAI = 6000
+const DELAI =3000
 
 function Slide({ slide, active }) {
   const [erreur, setErreur] = useState(false)

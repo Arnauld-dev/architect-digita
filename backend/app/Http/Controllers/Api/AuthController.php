@@ -92,6 +92,62 @@ class AuthController extends Controller
         ]);
     }
 
+public function updateProfile(Request $request): JsonResponse
+{
+    $user = $request->user();
+
+    $data = $request->validate([
+        'name' => ['sometimes', 'required', 'string', 'max:255'],
+        'email' => [
+            'sometimes',
+            'required',
+            'email',
+            'max:255',
+            \Illuminate\Validation\Rule::unique('users', 'email')->ignore($user->id),
+        ],
+        'telephone' => ['sometimes', 'nullable', 'string', 'max:30'],
+        'adresse' => ['sometimes', 'nullable', 'string', 'max:255'],
+    ]);
+
+    DB::transaction(function () use ($user, $data) {
+
+        // Modifier les informations du compte utilisateur
+        $user->update([
+            'name' => $data['name'] ?? $user->name,
+            'email' => $data['email'] ?? $user->email,
+        ]);
+
+        // Modifier uniquement sa propre fiche client
+        if ($user->customer) {
+            $customerData = [];
+
+            if (array_key_exists('name', $data)) {
+                $customerData['nom'] = $data['name'];
+            }
+
+            if (array_key_exists('email', $data)) {
+                $customerData['email'] = $data['email'];
+            }
+
+            if (array_key_exists('telephone', $data)) {
+                $customerData['telephone'] = $data['telephone'];
+            }
+
+            if (array_key_exists('adresse', $data)) {
+                $customerData['adresse'] = $data['adresse'];
+            }
+
+            $user->customer->update($customerData);
+        }
+    });
+
+    return response()->json([
+        'message' => 'Profil modifié avec succès.',
+        'user' => $user->fresh()->load('customer', 'roles'),
+    ]);
+}
+
+
     public function logout(Request $request): JsonResponse
     {
         $request->user()->currentAccessToken()?->delete();

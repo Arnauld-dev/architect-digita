@@ -1,8 +1,10 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import api from '../../services/api.js'
+import { adapterPackage } from '../../utils/hostingAdapter.js'
 import { Target, Eye, ShieldCheck, Layers, GraduationCap, Server } from 'lucide-react'
 import { siteInfo } from '../../config/siteInfo.js'
-import { services, servicesAccueil } from '../../data/services.js'
-import { packages } from '../../data/hebergement.js'
+
 import { formations } from '../../data/formations.js'
 import { realisations } from '../../data/realisations.js'
 import { partenaires } from '../../data/partenaires.js'
@@ -14,8 +16,52 @@ import Reveal from '../../components/Reveal/Reveal.jsx'
 import './Accueil.css'
 
 function Accueil() {
-  const servicesChoisis = services.filter((s) => servicesAccueil.includes(s.id))
-  const offres = packages.filter((p) => p.publie).slice(0, 3)
+  const [servicesChoisis, setServicesChoisis] = useState([])
+  const [chargementServices, setChargementServices] = useState(true)
+  const [erreurServices, setErreurServices] = useState('')
+  const [offres, setOffres] = useState([])
+const [chargementOffres, setChargementOffres] = useState(true)
+const [erreurOffres, setErreurOffres] = useState('')
+
+
+  useEffect(() => {
+    const chargerServices = async () => {
+      try {
+        const response = await api.get('/services/featured')
+        setServicesChoisis(response.data.data)
+      } catch (error) {
+        console.error('Erreur lors du chargement des services :', error)
+        setErreurServices('Impossible de charger les services.')
+      } finally {
+        setChargementServices(false)
+      }
+    }
+
+    chargerServices()
+  }, [])
+
+  useEffect(() => {
+    const chargerOffres = async () => {
+      try {
+        const response = await api.get('/hosting-packages')
+        const donnees = response.data.data || []
+
+        setOffres(
+          donnees
+            .map(adapterPackage)
+            .filter((pack) => pack.publie)
+            .slice(0, 3)
+        )
+      } catch (error) {
+        console.error('Erreur de chargement des hébergements :', error)
+        setErreurOffres('Impossible de charger les offres.')
+      } finally {
+        setChargementOffres(false)
+      }
+    }
+
+    chargerOffres()
+  }, [])
 
   return (
     <>
@@ -34,7 +80,7 @@ function Accueil() {
                     <Target size={22} />
                     <div><h3>Mission</h3><p>{siteInfo.mission}</p></div>
                   </div>
-                  
+
                 </div>
               </div>
               <img
@@ -56,7 +102,17 @@ function Accueil() {
           </div>
           <Reveal>
             <div className="grille grille-4">
-              {servicesChoisis.map((s) => <ServiceCard key={s.id} service={s} />)}
+              {chargementServices ? (
+                <p>Chargement des services...</p>
+              ) : erreurServices ? (
+                <p role="alert">{erreurServices}</p>
+              ) : servicesChoisis.length === 0 ? (
+                <p>Aucun service mis en avant pour le moment.</p>
+              ) : (
+                servicesChoisis.map((s) => (
+                  <ServiceCard key={s.id} service={s} />
+                ))
+              )}
             </div>
           </Reveal>
           <div className="section-action">
@@ -73,9 +129,19 @@ function Accueil() {
             <p>Découvrez les offres d’hébergement disponibles sur LWS.</p>
           </div>
           <Reveal>
-            <div className="grille grille-3">
-              {offres.map((p) => <HostingCard key={p.id} pack={p} />)}
-            </div>
+            {chargementOffres ? (
+              <p>Chargement des offres...</p>
+            ) : erreurOffres ? (
+              <p role="alert">{erreurOffres}</p>
+            ) : offres.length === 0 ? (
+              <p>Aucune offre disponible pour le moment.</p>
+            ) : (
+              <div className="grille grille-3">
+                {offres.map((p) => (
+                  <HostingCard key={p.id} pack={p} />
+                ))}
+              </div>
+            )}
           </Reveal>
           <div className="section-action">
             <Link to="/hebergement" className="btn btn-secondary">Découvrir nos offres</Link>
@@ -85,23 +151,7 @@ function Accueil() {
 
       {/* 6.5 Réalisations */}
 
-      {/* section pour les  Formations */}
-      <section className="section">
-        <div className="container">
-          <div className="section-titre">
-            <h2>Nos formations</h2>
-            <p>Une sélection des formations disponibles.</p>
-          </div>
-          <Reveal>
-            <div className="grille grille-3">
-              {formations.map((f) => <FormationCard key={f.id} formation={f} />)}
-            </div>
-          </Reveal>
-          <div className="section-action">
-            <Link to="/formations" className="btn btn-secondary">Toutes les formations</Link>
-          </div>
-        </div>
-      </section>
+      
 
       {/* Pourquoi nous choisir */}
       <section className="section section-gris">
@@ -146,7 +196,7 @@ function Accueil() {
       )}
 
       {/* 6.9 Appel à l'action */}
-      
+
       <section className="cta">
         <div className="container">
           <h2>Démarrez votre projet numérique</h2>

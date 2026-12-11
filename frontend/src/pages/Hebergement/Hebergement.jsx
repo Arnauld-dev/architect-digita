@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom'
 import { ExternalLink } from 'lucide-react'
-import { packages, lignes, formaterPrix } from '../../data/hebergement.js'
+import { useEffect, useState } from 'react'
+import api from '../../services/api.js'
+import { lignes, formaterPrix } from '../../data/hebergement.js'
+import { adapterPackage } from '../../utils/hostingAdapter.js'
 import PageBanniere from '../../components/PageBanniere/PageBanniere.jsx'
 import HostingCard from '../../components/HostingCard/HostingCard.jsx'
 import Accordion from '../../components/Accordion/Accordion.jsx'
@@ -21,7 +24,26 @@ const questions = [
 ]
 
 function Hebergement() {
-  const offres = packages.filter((p) => p.publie)
+  const [offres, setOffres] = useState([])
+  const [chargement, setChargement] = useState(true)
+  const [erreur, setErreur] = useState('')
+
+  useEffect(() => {
+    const chargerOffres = async () => {
+      try {
+        const response = await api.get('/hosting-packages')
+        const donnees = response.data.data || []
+        setOffres(donnees.map(adapterPackage))
+      } catch (error) {
+        console.error('Erreur de chargement des offres :', error)
+        setErreur('Impossible de charger les offres d’hébergement.')
+      } finally {
+        setChargement(false)
+      }
+    }
+
+    chargerOffres()
+  }, [])
 
   return (
     <>
@@ -30,7 +52,6 @@ function Hebergement() {
         intro="Découvrez et comparez les packages d’hébergement disponibles sur LWS."
       />
 
-      
       <section className="section">
         <div className="container presentation-grille">
           <div>
@@ -44,18 +65,27 @@ function Hebergement() {
               Site officiel de LWS <ExternalLink size={14} />
             </a>
           </div>
-          <img src="/image/hebergement/hebergement.jpg" alt="" />
         </div>
       </section>
 
-  
+
       <section className="section section-gris">
         <div className="container">
           <div className="section-titre"><h2>Nos packages</h2></div>
           <Reveal>
-            <div className="grille grille-3">
-              {offres.map((p) => <HostingCard key={p.id} pack={p} />)}
-            </div>
+            {chargement ? (
+              <p>Chargement des offres...</p>
+            ) : erreur ? (
+              <p role="alert">{erreur}</p>
+            ) : offres.length === 0 ? (
+              <p>Aucune offre disponible pour le moment.</p>
+            ) : (
+              <div className="grille grille-3">
+                {offres.map((p) => (
+                  <HostingCard key={p.id} pack={p} />
+                ))}
+              </div>
+            )}
           </Reveal>
         </div>
       </section>

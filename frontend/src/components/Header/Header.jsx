@@ -10,10 +10,10 @@ import './Header.css'
 const liens = [
   { texte: 'Accueil', chemin: '/' },
   { texte: 'Services', chemin: '/services' },
-  { texte: 'Formations', chemin: '/formations' },
   { texte: 'Hébergement', chemin: '/hebergement' },
   { texte: 'Shopping', chemin: '/shopping' },
   { texte: 'Contact', chemin: '/contact' },
+  { texte: 'Actualités', chemin: '/actualites' }
 ]
 
 

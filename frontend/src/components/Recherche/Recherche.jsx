@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { Search, X } from 'lucide-react'
-import { services } from '../../data/services.js'
-import { formations } from '../../data/formations.js'
+import api from '../../services/api.js'
 import { articles } from '../../data/articles.js'
 import './Recherche.css'
 
@@ -13,7 +12,7 @@ const normaliser = (s) =>
 const pages = [
   { titre: 'Accueil', chemin: '/' },
   { titre: 'Services', chemin: '/services' },
-  { titre: 'Formations', chemin: '/formations' },
+
   { titre: 'Shopping', chemin: '/shopping' },
   { titre: 'Hébergement', chemin: '/hebergement' },
   { titre: 'Réalisations', chemin: '/realisations' },
@@ -27,15 +26,28 @@ const pages = [
 // Liste de ce qu'on peut trouver (construite une seule fois)
 const index = [
   ...pages.map((p) => ({ type: 'Page', titre: p.titre, texte: '', chemin: p.chemin })),
-  ...services.map((s) => ({ type: 'Service', titre: s.titre, texte: s.description, chemin: '/services' })),
-  ...formations.map((f) => ({ type: 'Formation', titre: f.titre, texte: f.description, chemin: `/formations/${f.id}` })),
   ...articles.map((a) => ({ type: 'Article', titre: a.titre, texte: a.resume, chemin: `/blog/${a.slug}` })),
 ]
 
 function Recherche() {
+  
   const [ouvert, setOuvert] = useState(false)
   const [terme, setTerme] = useState('')
   const champ = useRef(null)
+  const [services, setServices] = useState([])
+
+useEffect(() => {
+  const chargerServices = async () => {
+    try {
+      const response = await api.get('/services')
+      setServices(response.data.data)
+    } catch (error) {
+      console.error('Erreur de chargement des services :', error)
+    }
+  }
+
+  chargerServices()
+}, [])
 
   const fermer = () => {
     setOuvert(false)
@@ -52,13 +64,22 @@ function Recherche() {
   }, [ouvert])
 
   const requete = normaliser(terme.trim())
-  const resultats = useMemo(
-    () =>
-      requete.length < 2
-        ? []
-        : index.filter((e) => normaliser(`${e.titre} ${e.texte}`).includes(requete)).slice(0, 8),
-    [requete]
-  )
+ const resultats = useMemo(() => {
+  if (requete.length < 2) return []
+
+  const servicesIndex = services.map((s) => ({
+    type: 'Service',
+    titre: s.titre,
+    texte: s.description || '',
+    chemin: '/services',
+  }))
+
+  return [...index, ...servicesIndex]
+    .filter((e) =>
+      normaliser(`${e.titre} ${e.texte}`).includes(requete)
+    )
+    .slice(0, 8)
+}, [requete, services])
 
   return (
     <>

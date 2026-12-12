@@ -14,7 +14,7 @@ use Spatie\Permission\Models\Role;
 class UserManagementController extends Controller
 {
 
-/**
+    /**
      * Afficher la liste des utilisateurs.
      */
     public function index(): JsonResponse
@@ -37,30 +37,56 @@ class UserManagementController extends Controller
     }
 
     /**
-     * Créer un compte interne.
+     * Créer un compte utilisateur.
      */
     public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
+
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                'unique:users,email',
+            ],
+
+            'password' => [
+                'required',
+                'string',
+                'min:8',
+                'confirmed',
+            ],
+
+            'role' => [
+                'required',
+                'string',
+                'not_in:Client',
+                Rule::exists('roles', 'name')
+                    ->where('guard_name', 'web'),
+            ],
         ]);
 
         $user = DB::transaction(function () use ($data) {
-            return User::create([
+
+            // Créer le compte utilisateur.
+            $user = User::create([
                 'name' => $data['name'],
                 'email' => $data['email'],
                 'password' => $data['password'],
             ]);
+
+            // Attribuer automatiquement le rôle choisi.
+            $user->assignRole($data['role']);
+
+            return $user;
         });
 
         return response()->json([
-            'message' => 'Compte utilisateur créé avec succès.',
-            'user' => $user,
+            'message' => 'Compte  créé avec succès.',
+            'user' => $user->load('roles', 'roles.permissions'),
         ], 201);
     }
-
     /**
      * Modifier les informations d'un utilisateur.
      */
@@ -87,49 +113,49 @@ class UserManagementController extends Controller
     }
 
     /**
- * Afficher les rôles disponibles.
- */
-public function roles(): JsonResponse
-{
-    $roles = Role::where('guard_name', 'web')
-        ->with('permissions')
-        ->get();
+     * Afficher les rôles disponibles.
+     */
+    public function roles(): JsonResponse
+    {
+        $roles = Role::where('guard_name', 'web')
+            ->with('permissions')
+            ->get();
 
-    return response()->json([
-        'roles' => $roles,
-    ]);
-}
-
-/**
- * Attribuer ou modifier le rôle d'un utilisateur.
- */
-public function assignRole(Request $request, User $user): JsonResponse
-{
-    $data = $request->validate([
-        'role' => [
-            'required',
-            'string',
-            Rule::exists('roles', 'name')
-                ->where('guard_name', 'web'),
-        ],
-    ]);
-
-    // Empêcher l'attribution du rôle Client
-    // par la gestion des comptes internes.
-    if ($data['role'] === 'Client') {
         return response()->json([
-            'message' => 'Le rôle Client est réservé aux inscriptions publiques.',
-        ], 422);
+            'roles' => $roles,
+        ]);
     }
 
-    // Remplacer les anciens rôles par le nouveau rôle.
-    $user->syncRoles([$data['role']]);
+    /**
+     * Attribuer ou modifier le rôle d'un utilisateur.
+     */
+    public function assignRole(Request $request, User $user): JsonResponse
+    {
+        $data = $request->validate([
+            'role' => [
+                'required',
+                'string',
+                Rule::exists('roles', 'name')
+                    ->where('guard_name', 'web'),
+            ],
+        ]);
 
-    return response()->json([
-        'message' => 'Rôle attribué avec succès.',
-        'user' => $user->fresh()->load('roles', 'roles.permissions'),
-    ]);
-}
+        // Empêcher l'attribution du rôle Client
+        // par la gestion des comptes internes.
+        if ($data['role'] === 'Client') {
+            return response()->json([
+                'message' => 'Le rôle Client est réservé aux inscriptions publiques.',
+            ], 422);
+        }
+
+        // Remplacer les anciens rôles par le nouveau rôle.
+        $user->syncRoles([$data['role']]);
+
+        return response()->json([
+            'message' => 'Rôle attribué avec succès.',
+            'user' => $user->fresh()->load('roles', 'roles.permissions'),
+        ]);
+    }
 
 
 

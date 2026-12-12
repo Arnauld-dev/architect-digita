@@ -13,6 +13,7 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
+
     #[Fillable(['name', 'email', 'password'])]
     #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
@@ -58,4 +59,5 @@ class User extends Authenticatable
     {
         return $this->hasMany(AppNotification::class);
     }
+
 }

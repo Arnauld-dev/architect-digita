@@ -63,10 +63,10 @@
   justify-content: center;
   transition: background var(--transition), color var(--transition);
 }
-.service-item .service-icone {
-  background-color: blue;
+/*.service-item .service-icone {
+  background-color: var(--bleu);
   color:white;
-}
+}**/
 .service-item h2 {
   font-size: 1rem;
   margin-bottom: 0.3rem;

@@ -156,4 +156,32 @@ public function updateProfile(Request $request): JsonResponse
             'message' => 'Déconnexion réussie.',
         ]);
     }
+
+
+    public function changePassword(Request $request): JsonResponse
+{
+    $data = $request->validate([
+        'current_password' => ['required', 'string', 'current_password:sanctum'],
+        'password' => ['required', 'string', 'min:8', 'confirmed', 'different:current_password'],
+    ]);
+
+    $user = $request->user();
+
+    $user->update([
+        'password' => $data['password'],
+    ]);
+
+    // Conserver le token actuel et invalider les autres.
+    $currentToken = $user->currentAccessToken();
+
+    if ($currentToken) {
+        $user->tokens()
+            ->where('id', '!=', $currentToken->id)
+            ->delete();
+    }
+
+    return response()->json([
+        'message' => 'Votre mot de passe a été modifié avec succès.',
+    ]);
+}
 }

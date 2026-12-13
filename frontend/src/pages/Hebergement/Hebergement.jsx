@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { ExternalLink } from 'lucide-react'
+
+import { ExternalLink,Globe,Server,AtSign,Headset} from 'lucide-react'
 import { useEffect, useState } from 'react'
 import api from '../../services/api.js'
 import { lignes, formaterPrix } from '../../data/hebergement.js'
@@ -47,26 +48,62 @@ function Hebergement() {
 
   return (
     <>
-      <PageBanniere
-        titre="Hébergement"
-        intro="Découvrez et comparez les packages d’hébergement disponibles sur LWS."
-      />
+  <PageBanniere
+  titre="Hébergement Web"
+  sousTitre="Fiable et Performant"
+  description="Hébergez votre site, vos applications et vos données avec LWS, le spécialiste de l’hébergement web."
+  image="/image/hero/hebergement-banner.png"
+  boutonTexte="Découvrir les offres LWS"
+  boutonLien="https://www.lws.fr/"
+/>
 
-      <section className="section">
-        <div className="container presentation-grille">
-          <div>
-            <h2>Des offres d’hébergement pour vos projets</h2>
-            <p className="presentation-texte">
-              Consultez les offres ci-dessous. Lorsque vous cliquez sur « Commander », vous
-              êtes redirigé vers le site officiel de LWS, où la commande et le paiement
-              sont entièrement effectués.
-            </p>
-            <a href="https://www.lws.fr/" target="_blank" rel="noopener noreferrer" className="lien-fleche">
-              Site officiel de LWS <ExternalLink size={14} />
-            </a>
-          </div>
-        </div>
-      </section>
+      
+<section className="section section-hebergement-intro">
+  <div className="container">
+    <div className="section-titre">
+      <h2>Nos offres d’hébergement</h2>
+      <p>Des solutions adaptées à vos besoins, avec la qualité LWS.</p>
+    </div>
+
+    <div className="hebergement-avantages">
+      <div className="hebergement-avantage">
+        <Globe size={32} />
+        <h3>Hébergement Web</h3>
+        <p>Des solutions pour héberger vos sites web.</p>
+      </div>
+
+      <div className="hebergement-avantage">
+        <Server size={32} />
+        <h3>VPS & Serveurs dédiés</h3>
+        <p>Des solutions pour vos projets.</p>
+      </div>
+
+      <div className="hebergement-avantage">
+        <AtSign size={32} />
+        <h3>Noms de domaine</h3>
+        <p>Des noms de domaine pour votre présence en ligne.</p>
+      </div>
+
+      <div className="hebergement-avantage">
+        <Headset size={32} />
+        <h3>Support</h3>
+        <p>Consultez les services d’assistance de LWS.</p>
+      </div>
+    </div>
+
+    <div className="hebergement-acces">
+      <a
+        href="https://www.lws.fr/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn btn-primary"
+      >
+        <ExternalLink size={16} />
+        Accéder à LWS
+      </a>
+    </div>
+  </div>
+</section>
 
 
       <section className="section section-gris">

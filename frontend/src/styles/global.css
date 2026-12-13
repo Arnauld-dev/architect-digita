@@ -236,7 +236,8 @@ h4 {
 }
 .carte-image img {
   width: 100%;
-  height: 200%;
+  height: 200px;
+  object-fit: cover;
   display: block;
   border-radius: var(--rayon);
 }
@@ -584,4 +585,168 @@ h4 {
 
 .carte-corps .btn {
   margin-top: auto;
+}
+
+/* Présentation des offres d'hébergement */
+.section-hebergement-intro {
+  background: #f5f7fa;
+  padding: 2.5rem 0;
+}
+
+.section-hebergement-intro .section-titre {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.hebergement-avantages {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.2rem;
+}
+
+.hebergement-avantage {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1.5rem 1rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(11, 34, 57, 0.08);
+}
+
+.hebergement-avantage svg {
+  color: var(--bleu);
+  margin-bottom: 0.8rem;
+}
+
+.hebergement-avantage h3 {
+  color: var(--bleu-nuit);
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+}
+
+.hebergement-avantage p {
+  color: var(--texte-fonce);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.hebergement-acces {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.hebergement-acces .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .hebergement-avantages {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .hebergement-avantages {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Bannière détaillée inspirée de la maquette */
+.banniere-detaillee {
+  min-height: 390px;
+  padding: 4rem 0 5rem;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  border-radius: 0 0 50% 50% / 0 0 9% 9%;
+  overflow: hidden;
+}
+
+.banniere-detaillee .banniere-contenu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.banniere-detaillee .banniere-texte {
+  max-width: 600px;
+}
+
+.banniere-detaillee .banniere-texte h1 {
+  color: #fff;
+  font-size: 2.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.banniere-detaillee .banniere-texte h2 {
+  color: #ff8a00;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.banniere-detaillee .banniere-texte p {
+  color: #fff;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin: 0 0 1.5rem;
+}
+
+.banniere-detaillee .banniere-bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.banniere-detaillee .banniere-visuel {
+  max-width: 280px;
+  padding: 1.5rem;
+  text-align: center;
+  background: rgba(11, 34, 57, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+}
+
+.banniere-detaillee .banniere-visuel h3 {
+  color: #fff;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.banniere-detaillee .banniere-visuel p {
+  color: #fff;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .banniere-detaillee {
+    min-height: 350px;
+    padding: 3rem 0 4rem;
+    border-radius: 0 0 50% 50% / 0 0 5% 5%;
+  }
+
+  .banniere-detaillee .banniere-contenu {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .banniere-detaillee .banniere-texte h1 {
+    font-size: 2rem;
+  }
+
+  .banniere-detaillee .banniere-texte h2 {
+    font-size: 1.5rem;
+  }
+
+  .banniere-detaillee .banniere-visuel {
+    max-width: 100%;
+  }
 }

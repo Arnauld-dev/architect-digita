@@ -1,0 +1,865 @@
+
+/* =====================================================
+   ARCHITECH DIGITAL - ADMIN PANEL
+   Design inspiré de la maquette OakHost
+===================================================== */
+
+:root {
+  --admin-navy: #30343e;
+  --admin-navy-light: #087fca;
+  --admin-navy-hover: #414754;
+
+  --admin-gold: #087fca;
+  --admin-gold-light: #e3f2fc;
+
+  --admin-white: #ffffff;
+  --admin-background: #eef1f4;
+  --admin-border: #d9dee5;
+
+  --admin-text: #29313d;
+  --admin-muted: #77818d;
+
+  --admin-red: #d94343;
+  --admin-green: #159b55;
+
+  --admin-radius: 4px;
+  --admin-shadow: 0 2px 6px rgba(0, 0, 0, 0.10);
+}
+/* =====================================================
+   STRUCTURE GENERALE
+===================================================== */
+
+.admin-interface {
+  min-height: 100vh;
+  display: flex;
+  background: var(--admin-background);
+  color: var(--admin-text);
+  font-family: Inter, Arial, sans-serif;
+}
+
+.admin-interface *,
+.admin-interface *::before,
+.admin-interface *::after {
+  box-sizing: border-box;
+}
+
+.admin-interface a {
+  text-decoration: none;
+}
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.admin-sidebar {
+  width: 275px;
+  height: 100vh;
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: var(--admin-navy);
+  color: var(--admin-white);
+  transition: transform 0.25s ease;
+  overflow: hidden;
+}
+
+/* Logo */
+
+.admin-logo {
+  min-height: 105px;
+  padding: 20px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+ border-bottom: 2px solid rgba(110, 108, 108, 0.1);
+ border-right: 2px solid rgba(110, 108, 108, 0.1);
+
+}
+.admin-logo-image {
+  display: block;
+  width: 180px;
+  max-height: 65px;
+  object-fit: contain;
+}
+
+.admin-logo a {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.admin-logo-nom {
+  color: var(--admin-gold);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.admin-logo-sous-titre {
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  margin-top: 4px;
+}
+
+/* Titre navigation */
+
+.admin-sidebar-label {
+  padding: 27px 24px 15px;
+  color: #858da2;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* Navigation */
+
+.admin-navigation {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 12px 20px;
+}
+
+.admin-navigation::-webkit-scrollbar {
+  width: 5px;
+}
+
+.admin-navigation::-webkit-scrollbar-thumb {
+  background: #35405c;
+  border-radius: 10px;
+}
+
+.admin-groupe {
+  margin-bottom: 22px;
+}
+
+.admin-groupe-titre {
+  padding: 12px 13px 9px;
+  color: #818ba2;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+}
+
+.admin-nav-link {
+  min-height: 45px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 14px;
+  margin-bottom: 5px;
+  border-radius: 6px;
+  color: #c4c9d5;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.admin-nav-link svg {
+  flex-shrink: 0;
+  color: #aeb6c7;
+}
+
+.admin-nav-link:hover {
+  background: var(--admin-navy-hover);
+  color: #ffffff;
+}
+
+.admin-nav-link:hover svg {
+  color: var(--admin-gold);
+}
+
+.admin-nav-link.actif {
+  background: var(--admin-navy-light);
+  color: #ffffff;
+  border-left: 3px solid var(--admin-gold);
+  border-radius: 4px;
+}
+
+.admin-nav-link.actif svg {
+  color: var(--admin-gold);
+}
+
+/* Bas sidebar */
+
+.admin-sidebar-bas {
+  padding: 14px 12px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.admin-retour-site,
+.admin-deconnexion {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #c4c9d5;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-retour-site:hover {
+  color: var(--admin-gold);
+  background: var(--admin-navy-hover);
+}
+
+.admin-deconnexion:hover {
+  color: #ffffff;
+  background: rgba(181,31,67,0.2);
+}
+
+/* =====================================================
+   CONTENU PRINCIPAL
+===================================================== */
+
+.admin-contenu {
+  width: calc(100% - 275px);
+  min-height: 100vh;
+  margin-left: 275px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* =====================================================
+   BARRE SUPERIEURE
+===================================================== */
+
+.admin-topbar {
+  min-height: 78px;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--admin-navy);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.admin-topbar-gauche,
+.admin-topbar-droite {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.admin-topbar-titre {
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.admin-topbar-sous-titre {
+  margin-top: 4px;
+  color: #aeb6c7;
+  font-size: 11px;
+}
+
+.admin-utilisateur {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #ffffff;
+}
+
+.admin-avatar {
+  width: 41px;
+  height: 41px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--admin-gold);
+  color: var(--admin-navy);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.admin-identite {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.admin-identite span {
+  color: #aeb6c7;
+  font-size: 11px;
+}
+
+/* =====================================================
+   CONTENU DES PAGES
+===================================================== */
+
+.admin-page {
+  flex: 1;
+  width: 100%;
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 35px;
+  background: var(--admin-background);
+}
+
+/* Titres des pages */
+
+.admin-page h1 {
+  margin: 0 0 9px;
+  color: var(--admin-navy);
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.admin-page h2 {
+  margin: 0 0 18px;
+  color: var(--admin-text);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.admin-page h3 {
+  color: var(--admin-text);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.admin-page p {
+  color: var(--admin-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* =====================================================
+   CARTES ET CONTENEURS
+===================================================== */
+
+.admin-page .admin-card,
+.admin-page .card,
+.admin-page .dashboard-card {
+  padding: 23px;
+  background: #ffffff;
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius);
+  box-shadow: var(--admin-shadow);
+}
+
+.admin-page .admin-card-header {
+  padding-bottom: 17px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-page .admin-card-header h2,
+.admin-page .admin-card-header h3 {
+  margin: 0;
+}
+
+/* =====================================================
+   TABLEAUX
+===================================================== */
+
+.admin-page .admin-table-container,
+.admin-page .table-container {
+  width: 100%;
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius);
+  box-shadow: var(--admin-shadow);
+}
+
+.admin-page table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  font-size: 13px;
+}
+
+.admin-page thead {
+  background: #f3f4f6;
+}
+
+.admin-page th {
+  padding: 15px 17px;
+  color: #4c5361;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-page td {
+  padding: 15px 17px;
+  color: #424957;
+  border-bottom: 1px solid #eceef1;
+  vertical-align: middle;
+}
+
+.admin-page tbody tr:hover {
+  background: #fafafa;
+}
+
+.admin-page tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =====================================================
+   BOUTONS
+===================================================== */
+
+.admin-page button,
+.admin-page .admin-button {
+  font-family: inherit;
+}
+
+.admin-page .btn-primary,
+.admin-page .admin-btn-primary {
+  min-height: 40px;
+  padding: 10px 19px;
+  border: 1px solid var(--admin-navy);
+  border-radius: 6px;
+  background: var(--admin-navy);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.admin-page .btn-primary:hover,
+.admin-page .admin-btn-primary:hover {
+  background: var(--admin-navy-light);
+}
+
+.admin-page .btn-secondary,
+.admin-page .admin-btn-secondary {
+  min-height: 40px;
+  padding: 10px 19px;
+  border: 1px solid #c9ccd3;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--admin-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-page .btn-secondary:hover,
+.admin-page .admin-btn-secondary:hover {
+  background: #f3f4f6;
+}
+
+.admin-page .btn-danger,
+.admin-page .admin-btn-danger {
+  min-height: 40px;
+  padding: 10px 19px;
+  border: 1px solid var(--admin-red);
+  border-radius: 6px;
+  background: var(--admin-red);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-page .btn-danger:hover,
+.admin-page .admin-btn-danger:hover {
+  background: #921934;
+}
+
+.admin-page .btn-gold,
+.admin-page .admin-btn-gold {
+  min-height: 40px;
+  padding: 10px 19px;
+  border: 1px solid var(--admin-gold);
+  border-radius: 6px;
+  background: var(--admin-gold);
+  color: var(--admin-navy);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* =====================================================
+   FORMULAIRES
+===================================================== */
+
+.admin-page input:not([type="checkbox"]):not([type="radio"]),
+.admin-page select,
+.admin-page textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 11px 13px;
+  border: 1px solid #d7d9df;
+  border-radius: 6px;
+  outline: none;
+  background: #ffffff;
+  color: var(--admin-text);
+  font-family: inherit;
+  font-size: 13px;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-page textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.admin-page input:focus,
+.admin-page select:focus,
+.admin-page textarea:focus {
+  border-color: var(--admin-gold);
+  box-shadow: 0 0 0 3px rgba(213,170,25,0.12);
+}
+
+.admin-page label {
+  display: block;
+  margin-bottom: 7px;
+  color: #414857;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* =====================================================
+   BADGES ET STATUTS
+===================================================== */
+
+.admin-page .badge,
+.admin-page .status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: #eef0f3;
+  color: #4c5361;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.admin-page .badge-success {
+  background: #e1f5eb;
+  color: #218653;
+}
+
+.admin-page .badge-warning {
+  background: #fff4d6;
+  color: #9b7512;
+}
+
+.admin-page .badge-danger {
+  background: #fde8ec;
+  color: #b51f43;
+}
+
+/* =====================================================
+   FENETRES MODALES
+===================================================== */
+
+.admin-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(9,14,29,0.48);
+}
+
+.admin-modal {
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #e2e2e2;
+  border-radius: 12px;
+  box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+}
+
+.admin-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e7e7e7;
+}
+
+.admin-modal-header h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.admin-modal-body {
+  padding: 24px;
+}
+
+.admin-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 18px 24px;
+  border-top: 1px solid #e7e7e7;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.admin-footer {
+  padding: 19px 32px;
+  background: #e9e9eb;
+  border-top: 1px solid #d9d9de;
+  color: #737987;
+  font-size: 11px;
+  text-align: right;
+}
+
+/* =====================================================
+   MENU MOBILE
+===================================================== */
+
+.admin-menu-mobile,
+.admin-fermer-menu {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.admin-overlay {
+  display: none;
+}
+
+/* =====================================================
+   RESPONSIVE TABLETTE
+===================================================== */
+
+@media (max-width: 1000px) {
+  .admin-sidebar {
+    width: 260px;
+    transform: translateX(-100%);
+  }
+
+  .admin-sidebar.admin-sidebar-ouvert {
+    transform: translateX(0);
+  }
+
+  .admin-contenu {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .admin-menu-mobile,
+  .admin-fermer-menu {
+    display: flex;
+  }
+
+  .admin-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    border: none;
+    background: rgba(0,0,0,0.5);
+  }
+
+  .admin-topbar {
+    padding: 0 20px;
+  }
+
+  .admin-page {
+    padding: 25px 20px;
+  }
+}
+
+/* =====================================================
+   RESPONSIVE MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+  .admin-topbar {
+    min-height: 70px;
+    padding: 0 14px;
+  }
+
+  .admin-topbar-titre {
+    font-size: 14px;
+  }
+
+  .admin-topbar-sous-titre {
+    font-size: 10px;
+  }
+
+  .admin-topbar-gauche {
+    gap: 11px;
+  }
+
+  .admin-utilisateur {
+    gap: 7px;
+  }
+
+  .admin-avatar {
+    width: 35px;
+    height: 35px;
+    font-size: 12px;
+  }
+
+  .admin-identite {
+    display: none;
+  }
+
+  .admin-page {
+    padding: 20px 13px;
+  }
+
+  .admin-page h1 {
+    font-size: 21px;
+  }
+
+  .admin-page h2 {
+    font-size: 17px;
+  }
+
+  .admin-page .admin-card,
+  .admin-page .card,
+  .admin-page .dashboard-card {
+    padding: 16px;
+  }
+
+  .admin-footer {
+    padding: 16px;
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .admin-modal {
+    max-height: 95vh;
+  }
+
+  .admin-modal-header,
+  .admin-modal-body,
+  .admin-modal-footer {
+    padding: 16px;
+  }
+}
+/* Défilement de la barre latérale */
+.admin-navigation {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: auto;
+  scrollbar-color: #087fca #30343e;
+}
+
+/* Largeur de la barre de défilement */
+.admin-navigation::-webkit-scrollbar {
+  width: 10px;
+}
+
+.admin-navigation::-webkit-scrollbar-track {
+  background: #30343e;
+}
+
+.admin-navigation::-webkit-scrollbar-thumb {
+  background: #087fca;
+  border-radius: 5px;
+  border: 2px solid #30343e;
+}
+
+.admin-navigation::-webkit-scrollbar-thumb:hover {
+  background: #0566a5;
+}
+
+/* Barre supérieure : notifications et utilisateur */
+
+.admin-topbar-droite {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.admin-notification-bouton {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d9dee5;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #303b58;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.admin-notification-bouton:hover {
+  background: #e3f2fc;
+  color: #087fca;
+}
+
+.admin-notification-compteur {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  border-radius: 20px;
+  background: #d94343;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.admin-utilisateur {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-left: 18px;
+  border-left: 1px solid #d9dee5;
+}
+
+.admin-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #087fca;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-identite strong {
+  color: #29313d;
+  font-size: 13px;
+}
+
+.admin-identite span {
+  color: #77818d;
+  font-size: 11px;
+}

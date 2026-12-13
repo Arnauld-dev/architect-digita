@@ -1,0 +1,103 @@
+
+/* Section des coordonnées */
+.contact-section {
+  background: #f5f7fa;
+  padding: 4rem 0;
+}
+
+.contact-grille {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.contact-carte {
+  background: #fff;
+  padding: 2.5rem 1.5rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 4px 14px rgba(11, 34, 57, 0.07);
+  transition: transform 0.3s ease;
+}
+
+.contact-carte:hover {
+  transform: translateY(-5px);
+}
+
+.contact-icone {
+  width: 65px;
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.2rem;
+  border-radius: 50%;
+  background: rgba(255, 138, 0, 0.12);
+  color: var(--orange);
+}
+
+.contact-carte h3 {
+  color: var(--bleu-nuit);
+  font-size: 1.3rem;
+  margin-bottom: 0.7rem;
+}
+
+.contact-carte p {
+  color: var(--texte-fonce);
+  margin-bottom: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-carte a {
+  color: var(--bleu);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact-carte a:hover {
+  color: var(--orange);
+}
+
+.contact-whatsapp {
+  max-width: 850px;
+  margin: 3rem auto 0;
+  padding: 2.5rem;
+  text-align: center;
+  background: var(--bleu-nuit);
+  border-radius: 14px;
+}
+
+.contact-whatsapp h2 {
+  color: #fff;
+  margin-bottom: 0.7rem;
+}
+
+.contact-whatsapp p {
+  color: #fff;
+  margin-bottom: 1.5rem;
+}
+
+.contact-whatsapp .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .contact-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-whatsapp {
+    padding: 2rem 1rem;
+  }
+
+  .contact-whatsapp h2 {
+    font-size: 1.4rem;
+  }
+}

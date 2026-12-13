@@ -22,6 +22,15 @@ import FAQ from './pages/FAQ/FAQ.jsx'
 import Connexion from './pages/Connexion/Connexion.jsx'
 import Inscription from './pages/Inscription/Inscription.jsx'
 import MotDePasseOublie from './pages/MotDePasseOublie/MotDePasseOublie.jsx'
+import Dashboard from './pages/Admin/Dashboard/Dashboard.jsx'
+import Utilisateurs from './pages/Admin/Utilisateurs/Utilisateurs.jsx'
+import Roles from './pages/Admin/Roles/Roles.jsx'
+import Clients from './pages/Admin/Clients/Clients.jsx'
+import Employes from './pages/Admin/Employes/Employes.jsx'
+import AdminServices from "./pages/Admin/Services/Services.jsx";
+import AdminHebergements from './pages/Admin/Hebergements/Hebergements.jsx'
+import Devis from './pages/Admin/Devis/Devis.jsx'
+import Notifications from './pages/Admin/Notifications/Notifications.jsx'
 
 // Rôles autorisés à accéder au back-office.
 const ROLES_INTERNES = [
@@ -101,18 +110,23 @@ function App() {
 
       {/* ===== Back-office : réservé aux utilisateurs internes ===== */}
       <Route
-        path="/admin"
-        element={
-          <ProtectedRoute rolesAutorises={ROLES_INTERNES}>
-            <AdminLayout />
-          </ProtectedRoute>
-        }
-      >
-        <Route
-          index
-          element={<PagePlaceholder titre="Tableau de bord" />}
-        />
-      </Route>
+  path="/admin"
+  element={
+    <ProtectedRoute rolesAutorises={ROLES_INTERNES}>
+      <AdminLayout />
+    </ProtectedRoute>
+  }
+>
+  <Route index element={<Dashboard />} />
+  <Route path="utilisateurs" element={<Utilisateurs />} />
+  <Route path="roles" element={<Roles />} />
+  <Route path="clients" element={<Clients />} />
+  <Route path="employes" element={<Employes />} />
+  <Route path="services" element={<AdminServices />} />
+  <Route path="hebergements" element={<AdminHebergements />} />
+  <Route path="devis" element={<Devis />} />
+  <Route path="notifications" element={<Notifications />} />
+</Route>
     </Routes>
   )
 }

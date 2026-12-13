@@ -12,8 +12,9 @@ const liens = [
   { texte: 'Services', chemin: '/services' },
   { texte: 'Hébergement', chemin: '/hebergement' },
   { texte: 'Shopping', chemin: '/shopping' },
+  { texte: 'Actualités', chemin: '/actualites' },
   { texte: 'Contact', chemin: '/contact' },
-  { texte: 'Actualités', chemin: '/actualites' }
+  
 ]
 
 

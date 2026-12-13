@@ -75,3 +75,110 @@
     padding-bottom: 4rem;
   }
 }
+
+
+/* Section avantages Shopping */
+.shopping-avantages {
+  background: #f5f7fa;
+  padding: 4rem 0;
+}
+
+.shopping-avantages .section-titre {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.shopping-avantages .section-titre h2 {
+  color: var(--bleu-nuit);
+  font-size: 2rem;
+  margin-bottom: 0.7rem;
+}
+
+.shopping-avantages .section-titre p {
+  color: var(--texte-fonce);
+}
+
+.shopping-grille {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.3rem;
+}
+
+.shopping-carte {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 2rem 1.2rem;
+  text-align: center;
+  box-shadow: 0 3px 12px rgba(11, 34, 57, 0.07);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.shopping-carte:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(11, 34, 57, 0.12);
+}
+
+.shopping-carte svg {
+  color: var(--orange);
+  margin-bottom: 1rem;
+}
+
+.shopping-carte h3 {
+  color: var(--bleu-nuit);
+  font-size: 1.1rem;
+  margin-bottom: 0.7rem;
+}
+
+.shopping-carte p {
+  color: var(--texte-fonce);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Bande d'appel vers Globobay */
+.shopping-appel {
+  background: var(--bleu-nuit);
+  padding: 2.5rem 0;
+}
+
+.shopping-appel-contenu {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.shopping-appel h2 {
+  color: #fff;
+  font-size: 1.7rem;
+  margin-bottom: 0.5rem;
+}
+
+.shopping-appel p {
+  color: #fff;
+  margin: 0;
+}
+
+.shopping-appel .btn {
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+@media (max-width: 900px) {
+  .shopping-grille {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .shopping-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .shopping-appel-contenu {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,488 @@
+
+.devis-page {
+  padding: 25px;
+  color: #29313d;
+}
+
+.devis-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.devis-entete h1 {
+  margin: 0 0 7px;
+  font-size: 25px;
+}
+
+.devis-entete p,
+.devis-outils p {
+  margin: 0;
+  color: #77818d;
+  font-size: 14px;
+}
+
+.devis-message {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 16px;
+  margin-bottom: 18px;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.devis-message button {
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.devis-message.succes {
+  background: #e8f6ed;
+  color: #147a3d;
+}
+
+.devis-message.erreur {
+  background: #fdecec;
+  color: #bd3030;
+}
+
+.devis-statistiques {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 22px;
+}
+
+.devis-stat-card {
+  background: #fff;
+  border: 1px solid #d9dee5;
+  border-radius: 4px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.devis-stat-card span {
+  display: block;
+  color: #77818d;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.devis-stat-card strong {
+  font-size: 26px;
+}
+
+.devis-contenu {
+  background: #fff;
+  border: 1px solid #d9dee5;
+  border-radius: 4px;
+  padding: 20px;
+}
+
+.devis-outils {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.devis-outils h2 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+
+.devis-filtres {
+  display: flex;
+  gap: 10px;
+}
+
+.devis-filtres input,
+.devis-filtres select {
+  padding: 10px 12px;
+  border: 1px solid #d9dee5;
+  border-radius: 4px;
+  outline: none;
+  background: white;
+  font-size: 13px;
+}
+
+.devis-filtres input {
+  width: 260px;
+}
+
+.devis-filtres input:focus,
+.devis-filtres select:focus,
+.devis-form-inline input:focus,
+.devis-form-inline select:focus,
+.devis-section textarea:focus {
+  border-color: #087fca;
+}
+
+.devis-table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.devis-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+}
+
+.devis-table th,
+.devis-table td {
+  padding: 13px 12px;
+  border-bottom: 1px solid #e5e8ec;
+  text-align: left;
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.devis-table th {
+  background: #f6f7f9;
+  color: #596473;
+  font-weight: 600;
+}
+
+.devis-table td small {
+  display: block;
+  margin-top: 4px;
+  color: #77818d;
+}
+
+.devis-numero {
+  font-weight: 700;
+  color: #087fca;
+}
+
+.devis-badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.devis-badge.nouveau {
+  background: #e3f2fc;
+  color: #0874b9;
+}
+
+.devis-badge.en_cours {
+  background: #fff4df;
+  color: #a66b08;
+}
+
+.devis-badge.traite {
+  background: #e5f5eb;
+  color: #168346;
+}
+
+.devis-badge.refuse {
+  background: #fdeaea;
+  color: #c03939;
+}
+
+.devis-action-voir {
+  padding: 7px 11px;
+  border: none;
+  border-radius: 3px;
+  color: white;
+  background: #087fca;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.devis-etat {
+  text-align: center;
+  padding: 45px 15px;
+  color: #77818d;
+  font-size: 14px;
+}
+
+.devis-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+  color: #77818d;
+  font-size: 13px;
+}
+
+.devis-pagination div {
+  display: flex;
+  gap: 8px;
+}
+
+.devis-pagination button {
+  padding: 8px 13px;
+  border: 1px solid #d9dee5;
+  background: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.devis-pagination button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.devis-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(20, 27, 37, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.devis-modal {
+  background: #fff;
+  width: 100%;
+  max-width: 800px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 5px;
+  padding: 23px;
+}
+
+.devis-modal-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5e8ec;
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.devis-modal-entete h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.devis-modal-entete button {
+  border: none;
+  background: transparent;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.devis-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 20px;
+  font-size: 13px;
+}
+
+.devis-details > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  overflow-wrap: anywhere;
+}
+
+.devis-details strong {
+  color: #596473;
+}
+
+.devis-description,
+.devis-section {
+  margin-top: 23px;
+  padding-top: 17px;
+  border-top: 1px solid #e5e8ec;
+}
+
+.devis-description h3,
+.devis-section h3 {
+  font-size: 15px;
+  margin: 0 0 13px;
+}
+
+.devis-description p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  font-size: 13px;
+  color: #596473;
+}
+
+.devis-form-inline {
+  display: flex;
+  gap: 10px;
+}
+
+.devis-form-inline input,
+.devis-form-inline select,
+.devis-section textarea {
+  padding: 10px 12px;
+  border: 1px solid #d9dee5;
+  border-radius: 4px;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+  background: white;
+}
+
+.devis-form-inline input,
+.devis-form-inline select {
+  flex: 1;
+  min-width: 0;
+}
+
+.devis-form-inline button,
+.devis-section form > button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  background: #087fca;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.devis-form-inline button:disabled,
+.devis-section button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.devis-section form > label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.devis-section form > small {
+  display: block;
+  margin-top: 8px;
+  color: #77818d;
+  font-size: 12px;
+}
+
+.devis-attribution-actuelle {
+  font-size: 13px;
+  color: #596473;
+}
+
+.devis-section textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  margin-bottom: 10px;
+}
+
+.devis-historique,
+.devis-reponses {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.devis-historique > div,
+.devis-reponses > div {
+  padding: 12px;
+  background: #f6f7f9;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.devis-historique small,
+.devis-reponses small {
+  display: block;
+  margin-top: 6px;
+  color: #77818d;
+}
+
+.devis-reponses p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.devis-texte-vide {
+  color: #77818d;
+  font-size: 13px;
+}
+
+.devis-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid #e5e8ec;
+}
+
+.devis-btn-fermer {
+  padding: 10px 17px;
+  border: 1px solid #d9dee5;
+  background: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .devis-statistiques {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .devis-outils {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .devis-filtres {
+    flex-wrap: wrap;
+  }
+
+  .devis-filtres input {
+    flex: 1;
+    min-width: 180px;
+  }
+}
+
+@media (max-width: 600px) {
+  .devis-page {
+    padding: 15px;
+  }
+
+  .devis-statistiques {
+    grid-template-columns: 1fr;
+  }
+
+  .devis-filtres {
+    flex-direction: column;
+  }
+
+  .devis-filtres input,
+  .devis-filtres select {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .devis-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .devis-details {
+    grid-template-columns: 1fr;
+  }
+
+  .devis-form-inline {
+    flex-direction: column;
+  }
+
+  .devis-modal {
+    padding: 16px;
+  }
+}

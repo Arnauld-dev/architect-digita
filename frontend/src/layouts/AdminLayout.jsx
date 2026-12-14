@@ -106,7 +106,7 @@ function AdminLayout() {
         }
       ]
     },
-    {
+        {
       titre: 'Communication',
       liens: [
         {
@@ -115,8 +115,19 @@ function AdminLayout() {
           icone: Bell
         }
       ]
+    },
+    {
+      titre: 'Compte',
+      liens: [
+        {
+          nom: 'Mon profil',
+          chemin: '/admin/profil',
+          icone: UserRound
+        }
+      ]
     }
   ]
+  
 
   // Déterminer le titre de la page actuelle
   const lienActuel = groupesNavigation
@@ -338,25 +349,23 @@ function AdminLayout() {
             </button>
 
             {/* Utilisateur connecté */}
-            <div className="admin-utilisateur">
+           <button
+  type="button"
+  className="admin-utilisateur"
+  onClick={() => navigate('/admin/profil')}
+  title="Gérer mon profil"
+>
+  <div className="admin-avatar">
+    {initiales}
+  </div>
 
-              <div className="admin-avatar">
-                {initiales}
-              </div>
+  <div className="admin-identite">
+    <strong>{utilisateur?.name || 'Utilisateur'}</strong>
+    <span>{roles[0] || 'Membre'}</span>
+  </div>
 
-              <div className="admin-identite">
-                <strong>
-                  {utilisateur?.name || 'Utilisateur'}
-                </strong>
-
-                <span>
-                  {roles[0] || 'Membre'}
-                </span>
-              </div>
-
-              <ChevronRight size={16} />
-
-            </div>
+  <ChevronRight size={16} />
+</button>
 
           </div>
         </header>

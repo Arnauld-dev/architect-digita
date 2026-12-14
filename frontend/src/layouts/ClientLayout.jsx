@@ -1,12 +1,13 @@
 
 import { useState, useEffect } from 'react'
 import { Outlet, Link, NavLink, useNavigate } from 'react-router-dom'
+
 import {
   LayoutDashboard,
   FileText,
   Bell,
   UserRound,
-  LockKeyhole,
+  ShieldCheck,
   LogOut,
   Menu,
   X,
@@ -20,7 +21,7 @@ import './ClientLayout.css'
 
 const groupesNavigation = [
   {
-    titre: 'Mon espace',
+    titre: 'Général',
     liens: [
       {
         nom: 'Tableau de bord',
@@ -28,6 +29,11 @@ const groupesNavigation = [
         icone: LayoutDashboard,
         exact: true,
       },
+    ],
+  },
+  {
+    titre: 'Mon espace',
+    liens: [
       {
         nom: 'Mes demandes de devis',
         chemin: '/mon-compte/devis',
@@ -40,21 +46,16 @@ const groupesNavigation = [
       },
     ],
   },
-  {
-    titre: 'Mon compte',
-    liens: [
-      {
-        nom: 'Mon profil',
-        chemin: '/mon-compte/profil',
-        icone: UserRound,
-      },
-      {
-        nom: 'Sécurité',
-        chemin: '/mon-compte/securite',
-        icone: LockKeyhole,
-      },
-    ],
-  },
+ {
+  titre: 'Compte',
+  liens: [
+    {
+      nom: 'Mon profil',
+      chemin: '/mon-compte/profil',
+      icone: UserRound,
+    },
+  ],
+}
 ]
 
 function ClientLayout() {
@@ -73,6 +74,7 @@ function ClientLayout() {
         .join('')
     : 'CL'
 
+  // Charger le nombre de notifications non lues
   const chargerNombreNotifications = async () => {
     try {
       const reponse = await api.get('/my/notifications/unread-count')
@@ -96,6 +98,7 @@ function ClientLayout() {
     return () => clearInterval(intervalle)
   }, [])
 
+  // Déconnexion
   const gererDeconnexion = async () => {
     try {
       await deconnecter()
@@ -105,11 +108,13 @@ function ClientLayout() {
     }
   }
 
+  // Fermer le menu mobile
   const fermerMenu = () => setMenuOuvert(false)
 
   return (
     <div className="client-interface">
 
+      {/* Overlay du menu mobile */}
       {menuOuvert && (
         <button
           type="button"
@@ -119,12 +124,14 @@ function ClientLayout() {
         />
       )}
 
+      {/* SIDEBAR */}
       <aside
         className={`client-sidebar ${
           menuOuvert ? 'client-sidebar-ouvert' : ''
         }`}
       >
 
+        {/* Logo */}
         <div className="client-logo">
           <Link to="/mon-compte" onClick={fermerMenu}>
             <img
@@ -148,6 +155,7 @@ function ClientLayout() {
           ESPACE CLIENT
         </div>
 
+        {/* Navigation */}
         <nav className="client-navigation">
 
           {groupesNavigation.map(groupe => (
@@ -172,7 +180,7 @@ function ClientLayout() {
                       }`
                     }
                   >
-                    <Icone size={18} />
+                    <Icone size={19} strokeWidth={2} />
 
                     <span>{lien.nom}</span>
 
@@ -193,6 +201,7 @@ function ClientLayout() {
 
         </nav>
 
+        {/* Bas du menu */}
         <div className="client-sidebar-bas">
 
           <Link
@@ -216,8 +225,10 @@ function ClientLayout() {
         </div>
       </aside>
 
+      {/* CONTENU PRINCIPAL */}
       <div className="client-contenu">
 
+        {/* BARRE SUPERIEURE */}
         <header className="client-topbar">
 
           <div className="client-topbar-gauche">
@@ -245,6 +256,7 @@ function ClientLayout() {
 
           <div className="client-topbar-droite">
 
+            {/* Notifications */}
             <button
               type="button"
               className="client-notification-bouton"
@@ -263,8 +275,13 @@ function ClientLayout() {
               )}
             </button>
 
-            <div className="client-utilisateur">
-
+            {/* Utilisateur connecté */}
+            <button
+              type="button"
+              className="client-utilisateur"
+              onClick={() => navigate('/mon-compte/profil')}
+              title="Gérer mon profil"
+            >
               <div className="client-avatar">
                 {initiales}
               </div>
@@ -277,17 +294,17 @@ function ClientLayout() {
               </div>
 
               <ChevronRight size={16} />
-
-            </div>
+            </button>
 
           </div>
-
         </header>
 
+        {/* CONTENU DE LA PAGE */}
         <main className="client-page">
           <Outlet />
         </main>
 
+        {/* FOOTER */}
         <footer className="client-footer">
           © {new Date().getFullYear()} ARCHITECH DIGITAL.
           Tous droits réservés.

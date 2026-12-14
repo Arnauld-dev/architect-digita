@@ -863,3 +863,9 @@
   color: #77818d;
   font-size: 11px;
 }
+.admin-utilisateur {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}

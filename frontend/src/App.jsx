@@ -36,7 +36,10 @@ import ClientDashboard from './pages/Client/Dashboard/Dashboard.jsx'
 import ClientDevis from './pages/Client/Devis/Devis.jsx'
 import ClientNotifications from './pages/Client/Notifications/Notifications.jsx'
 import ClientProfil from './pages/Client/Profil/Profil.jsx'
-import ClientSecurite from './pages/Client/Securite/Securite.jsx'
+
+import AdminProfil from './pages/Admin/Profil/Profil.jsx'
+import PolitiqueConfidentialite from './pages/Public/Legal/PolitiqueConfidentialite.jsx'
+import ConditionsUtilisation from './pages/Public/Legal/ConditionsUtilisation.jsx'
 
 // Rôles autorisés à accéder au back-office.
 const ROLES_INTERNES = [
@@ -64,12 +67,12 @@ function App() {
 
         <Route
           path="/politique-confidentialite"
-          element={<PagePlaceholder titre="Politique de confidentialité" />}
+          element={<PolitiqueConfidentialite />}
         />
 
         <Route
           path="/conditions-utilisation"
-          element={<PagePlaceholder titre="Conditions d'utilisation" />}
+          element={<ConditionsUtilisation />}
         />
 
         {/* Ces routes seront protégées lors de la connexion des modules de commande. */}
@@ -100,40 +103,41 @@ function App() {
       </Route>
 
       {/* ===== Espace client : réservé au rôle Client ===== */}
-     <Route
-  path="/mon-compte"
-  element={
-    <ProtectedRoute rolesAutorises={['Client']}>
-      <ClientLayout />
-    </ProtectedRoute>
-  }
->
-  <Route index element={<ClientDashboard />} />
-   <Route path="devis" element={<ClientDevis />} />
-   <Route path="notifications" element={<ClientNotifications />} />
-   <Route path="profil" element={<ClientProfil />} />
-   <Route path="securite" element={<ClientSecurite />} />
-</Route>
+      <Route
+        path="/mon-compte"
+        element={
+          <ProtectedRoute rolesAutorises={['Client']}>
+            <ClientLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<ClientDashboard />} />
+        <Route path="devis" element={<ClientDevis />} />
+        <Route path="notifications" element={<ClientNotifications />} />
+        <Route path="profil" element={<ClientProfil />} />
+
+      </Route>
 
       {/* ===== Back-office : réservé aux utilisateurs internes ===== */}
       <Route
-  path="/admin"
-  element={
-    <ProtectedRoute rolesAutorises={ROLES_INTERNES}>
-      <AdminLayout />
-    </ProtectedRoute>
-  }
->
-  <Route index element={<Dashboard />} />
-  <Route path="utilisateurs" element={<Utilisateurs />} />
-  <Route path="roles" element={<Roles />} />
-  <Route path="clients" element={<Clients />} />
-  <Route path="employes" element={<Employes />} />
-  <Route path="services" element={<AdminServices />} />
-  <Route path="hebergements" element={<AdminHebergements />} />
-  <Route path="devis" element={<Devis />} />
-  <Route path="notifications" element={<Notifications />} />
-</Route>
+        path="/admin"
+        element={
+          <ProtectedRoute rolesAutorises={ROLES_INTERNES}>
+            <AdminLayout />
+          </ProtectedRoute>
+        }
+      >
+        <Route index element={<Dashboard />} />
+        <Route path="utilisateurs" element={<Utilisateurs />} />
+        <Route path="roles" element={<Roles />} />
+        <Route path="clients" element={<Clients />} />
+        <Route path="employes" element={<Employes />} />
+        <Route path="services" element={<AdminServices />} />
+        <Route path="hebergements" element={<AdminHebergements />} />
+        <Route path="devis" element={<Devis />} />
+        <Route path="notifications" element={<Notifications />} />
+        <Route path="profil" element={<AdminProfil />} />
+      </Route>
     </Routes>
   )
 }

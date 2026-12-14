@@ -3,8 +3,8 @@
   "services": {
     "backend": {
       "root": "backend",
-      "installCommand": "",
-      "buildCommand": "",
+      "installCommand": "echo skip",
+      "buildCommand": "echo skip",
       "entrypoint": "api/index.php",
       "functions": {
         "api/index.php": {

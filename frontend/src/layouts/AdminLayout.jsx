@@ -1,5 +1,13 @@
+
 import { useState, useEffect } from 'react'
-import { Outlet, Link, NavLink, useNavigate } from 'react-router-dom'
+import {
+  Outlet,
+  Link,
+  NavLink,
+  useNavigate,
+  useLocation
+} from 'react-router-dom'
+
 import {
   LayoutDashboard,
   Users,
@@ -16,13 +24,16 @@ import {
   ExternalLink,
   ChevronRight
 } from 'lucide-react'
+
 import { useAuth } from '../context/AuthContext.jsx'
-import './AdminLayout.css'
 import api from '../services/api.js'
+import './AdminLayout.css'
 
 function AdminLayout() {
   const { utilisateur, deconnecter } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
+
   const [menuOuvert, setMenuOuvert] = useState(false)
   const [nombreNotifications, setNombreNotifications] = useState(0)
 
@@ -107,6 +118,19 @@ function AdminLayout() {
     }
   ]
 
+  // Déterminer le titre de la page actuelle
+  const lienActuel = groupesNavigation
+    .flatMap(groupe => groupe.liens)
+    .find(lien =>
+      lien.exact
+        ? location.pathname === lien.chemin
+        : location.pathname === lien.chemin ||
+          location.pathname.startsWith(`${lien.chemin}/`)
+    )
+
+  const titrePage = lienActuel?.nom || 'Espace d’administration'
+
+  // Déconnexion
   const gererDeconnexion = async () => {
     try {
       await deconnecter()
@@ -116,36 +140,37 @@ function AdminLayout() {
     }
   }
 
+  // Fermer le menu mobile
   const fermerMenu = () => setMenuOuvert(false)
+
+  // Charger le nombre de notifications non lues
   useEffect(() => {
-  const chargerNombreNotifications = async () => {
-    try {
-      const reponse = await api.get('/my/notifications/unread-count')
-
-      setNombreNotifications(
-        reponse.data.non_lues ?? 0
-      )
-    } catch (erreur) {
-      console.error(
-        'Erreur lors du chargement des notifications :',
-        erreur
-      )
+    const chargerNombreNotifications = async () => {
+      try {
+        const reponse = await api.get('/my/notifications/unread-count')
+        setNombreNotifications(reponse.data.non_lues ?? 0)
+      } catch (erreur) {
+        console.error(
+          'Erreur lors du chargement des notifications :',
+          erreur
+        )
+      }
     }
-  }
 
-  chargerNombreNotifications()
+    chargerNombreNotifications()
 
-  const intervalle = setInterval(
-    chargerNombreNotifications,
-    30000
-  )
+    const intervalle = setInterval(
+      chargerNombreNotifications,
+      30000
+    )
 
-  return () => clearInterval(intervalle)
-}, [])
+    return () => clearInterval(intervalle)
+  }, [])
 
   return (
     <div className="admin-interface">
 
+      {/* Overlay du menu mobile */}
       {menuOuvert && (
         <button
           type="button"
@@ -155,16 +180,22 @@ function AdminLayout() {
         />
       )}
 
-      <aside className={`admin-sidebar ${menuOuvert ? 'admin-sidebar-ouvert' : ''}`}>
+      {/* SIDEBAR */}
+      <aside
+        className={`admin-sidebar ${
+          menuOuvert ? 'admin-sidebar-ouvert' : ''
+        }`}
+      >
 
+        {/* Logo */}
         <div className="admin-logo">
-         <Link to="/admin" onClick={fermerMenu}>
-  <img
-    src="/logo-architect.png"
-    alt="ARCHITECH DIGITAL"
-    className="admin-logo-image"
-  />
-</Link>
+          <Link to="/admin" onClick={fermerMenu}>
+            <img
+              src="/logo-architect.png"
+              alt="ARCHITECH DIGITAL"
+              className="admin-logo-image"
+            />
+          </Link>
 
           <button
             type="button"
@@ -180,10 +211,12 @@ function AdminLayout() {
           ESPACE D'ADMINISTRATION
         </div>
 
+        {/* Navigation */}
         <nav className="admin-navigation">
           {estSuperAdmin ? (
             groupesNavigation.map(groupe => (
               <div className="admin-groupe" key={groupe.titre}>
+
                 <div className="admin-groupe-titre">
                   {groupe.titre}
                 </div>
@@ -201,11 +234,12 @@ function AdminLayout() {
                         `admin-nav-link ${isActive ? 'actif' : ''}`
                       }
                     >
-                      <Icone size={18} />
+                      <Icone size={19} strokeWidth={2} />
                       <span>{lien.nom}</span>
                     </NavLink>
                   )
                 })}
+
               </div>
             ))
           ) : (
@@ -222,14 +256,16 @@ function AdminLayout() {
                   `admin-nav-link ${isActive ? 'actif' : ''}`
                 }
               >
-                <LayoutDashboard size={18} />
+                <LayoutDashboard size={19} />
                 <span>Tableau de bord</span>
               </NavLink>
             </div>
           )}
         </nav>
 
+        {/* Bas du menu */}
         <div className="admin-sidebar-bas">
+
           <Link
             to="/"
             className="admin-retour-site"
@@ -247,13 +283,18 @@ function AdminLayout() {
             <LogOut size={18} />
             <span>Déconnexion</span>
           </button>
+
         </div>
       </aside>
 
+      {/* CONTENU PRINCIPAL */}
       <div className="admin-contenu">
 
+        {/* BARRE SUPERIEURE */}
         <header className="admin-topbar">
+
           <div className="admin-topbar-gauche">
+
             <button
               type="button"
               className="admin-menu-mobile"
@@ -265,53 +306,70 @@ function AdminLayout() {
 
             <div>
               <div className="admin-topbar-titre">
-                Espace d'administration
+                {titrePage}
               </div>
+
               <div className="admin-topbar-sous-titre">
                 Gestion de ARCHITECH DIGITAL
               </div>
             </div>
+
           </div>
 
-         <div className="admin-topbar-droite">
+          <div className="admin-topbar-droite">
 
-  <button
-    type="button"
-    className="admin-notification-bouton"
-    onClick={() => navigate('/admin/notifications')}
-    aria-label="Voir les notifications"
-    title="Notifications"
-  >
-    <Bell size={21} />
-    {nombreNotifications > 0 && (
-  <span className="admin-notification-compteur">
-    {nombreNotifications > 99 ? '99+' : nombreNotifications}
-  </span>
-)}
-  </button>
+            {/* Notifications */}
+            <button
+              type="button"
+              className="admin-notification-bouton"
+              onClick={() => navigate('/admin/notifications')}
+              aria-label="Voir les notifications"
+              title="Notifications"
+            >
+              <Bell size={21} />
 
-  <div className="admin-utilisateur">
-    <div className="admin-avatar">
-      {initiales}
-    </div>
+              {nombreNotifications > 0 && (
+                <span className="admin-notification-compteur">
+                  {nombreNotifications > 99
+                    ? '99+'
+                    : nombreNotifications}
+                </span>
+              )}
+            </button>
 
-    <div className="admin-identite">
-      <strong>{utilisateur?.name || 'Utilisateur'}</strong>
-      <span>{roles[0] || 'Membre'}</span>
-    </div>
+            {/* Utilisateur connecté */}
+            <div className="admin-utilisateur">
 
-    <ChevronRight size={16} />
-  </div>
+              <div className="admin-avatar">
+                {initiales}
+              </div>
 
-</div>
+              <div className="admin-identite">
+                <strong>
+                  {utilisateur?.name || 'Utilisateur'}
+                </strong>
+
+                <span>
+                  {roles[0] || 'Membre'}
+                </span>
+              </div>
+
+              <ChevronRight size={16} />
+
+            </div>
+
+          </div>
         </header>
 
+        {/* CONTENU DE LA PAGE */}
         <main className="admin-page">
           <Outlet />
         </main>
 
+        {/* FOOTER */}
         <footer className="admin-footer">
-          © {new Date().getFullYear()} ARCHITECH DIGITAL. Tous droits réservés.
+          © {new Date().getFullYear()} ARCHITECH DIGITAL.
+          Tous droits réservés.
         </footer>
 
       </div>

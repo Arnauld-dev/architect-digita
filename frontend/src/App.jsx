@@ -32,6 +32,12 @@ import AdminHebergements from './pages/Admin/Hebergements/Hebergements.jsx'
 import Devis from './pages/Admin/Devis/Devis.jsx'
 import Notifications from './pages/Admin/Notifications/Notifications.jsx'
 
+import ClientDashboard from './pages/Client/Dashboard/Dashboard.jsx'
+import ClientDevis from './pages/Client/Devis/Devis.jsx'
+import ClientNotifications from './pages/Client/Notifications/Notifications.jsx'
+import ClientProfil from './pages/Client/Profil/Profil.jsx'
+import ClientSecurite from './pages/Client/Securite/Securite.jsx'
+
 // Rôles autorisés à accéder au back-office.
 const ROLES_INTERNES = [
   'Super Administrateur',
@@ -94,19 +100,20 @@ function App() {
       </Route>
 
       {/* ===== Espace client : réservé au rôle Client ===== */}
-      <Route
-        path="/mon-compte"
-        element={
-          <ProtectedRoute rolesAutorises={['Client']}>
-            <ClientLayout />
-          </ProtectedRoute>
-        }
-      >
-        <Route
-          index
-          element={<PagePlaceholder titre="Mon compte" />}
-        />
-      </Route>
+     <Route
+  path="/mon-compte"
+  element={
+    <ProtectedRoute rolesAutorises={['Client']}>
+      <ClientLayout />
+    </ProtectedRoute>
+  }
+>
+  <Route index element={<ClientDashboard />} />
+   <Route path="devis" element={<ClientDevis />} />
+   <Route path="notifications" element={<ClientNotifications />} />
+   <Route path="profil" element={<ClientProfil />} />
+   <Route path="securite" element={<ClientSecurite />} />
+</Route>
 
       {/* ===== Back-office : réservé aux utilisateurs internes ===== */}
       <Route

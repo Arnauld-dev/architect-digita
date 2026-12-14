@@ -1,0 +1,699 @@
+
+.client-devis-page {
+  width: 100%;
+  color: #29313d;
+}
+
+.client-devis-heading {
+  margin-bottom: 25px;
+}
+
+.client-devis-heading h1 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.client-devis-heading p {
+  margin: 0;
+  color: #77818d;
+  font-size: 14px;
+}
+
+.client-devis-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: fit-content;
+  min-width: 250px;
+  margin-bottom: 24px;
+  padding: 17px 22px;
+  background: #fff;
+  border: 1px solid #d9dee5;
+  border-radius: 5px;
+}
+
+.client-devis-summary-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  color: #087fca;
+  background: #e3f2fc;
+  border-radius: 5px;
+}
+
+.client-devis-summary div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.client-devis-summary span {
+  color: #77818d;
+  font-size: 12px;
+}
+
+.client-devis-summary strong {
+  font-size: 24px;
+}
+
+.client-devis-card {
+  padding: 22px;
+  background: #fff;
+  border: 1px solid #d9dee5;
+  border-radius: 5px;
+}
+
+.client-devis-card-heading {
+  margin-bottom: 20px;
+}
+
+.client-devis-card-heading h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.client-devis-card-heading p {
+  margin: 0;
+  color: #77818d;
+  font-size: 13px;
+}
+
+.client-devis-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.client-devis-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.client-devis-table th {
+  padding: 13px 12px;
+  color: #77818d;
+  background: #f7f8fa;
+  border-bottom: 1px solid #d9dee5;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.client-devis-table td {
+  padding: 15px 12px;
+  color: #4b5562;
+  border-bottom: 1px solid #edf0f3;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.client-devis-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.client-devis-numero {
+  color: #087fca !important;
+  font-weight: 600;
+}
+
+.client-devis-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.client-devis-status.nouveau {
+  color: #087fca;
+  background: #e3f2fc;
+}
+
+.client-devis-status.en-cours {
+  color: #a86b0c;
+  background: #fff3df;
+}
+
+.client-devis-status.traite {
+  color: #159b55;
+  background: #e5f6ec;
+}
+
+.client-devis-status.refuse {
+  color: #d94343;
+  background: #fdeaea;
+}
+
+.client-devis-status.inconnu {
+  color: #626d79;
+  background: #edf0f3;
+}
+
+.client-devis-view-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 10px;
+  color: #087fca;
+  background: #e3f2fc;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.client-devis-view-button:hover {
+  background: #cce8fa;
+}
+
+.client-devis-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid #edf0f3;
+  color: #77818d;
+  font-size: 12px;
+}
+
+.client-devis-pagination-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.client-devis-pagination-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  color: #29313d;
+  background: #fff;
+  border: 1px solid #d9dee5;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.client-devis-pagination-actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.client-devis-empty,
+.client-devis-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  color: #929ba5;
+  text-align: center;
+}
+
+.client-devis-empty h3 {
+  margin: 13px 0 7px;
+  color: #29313d;
+  font-size: 16px;
+}
+
+.client-devis-empty p,
+.client-devis-loading p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.client-devis-spin {
+  color: #087fca;
+  animation: client-devis-rotation 1s linear infinite;
+}
+
+@keyframes client-devis-rotation {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.client-devis-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 13px 15px;
+  color: #b52d2d;
+  background: #fdeaea;
+  border: 1px solid #f4caca;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.client-devis-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(25, 31, 40, 0.58);
+}
+
+.client-devis-modal {
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.client-devis-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 20px 24px;
+  background: #fff;
+  border-bottom: 1px solid #d9dee5;
+}
+
+.client-devis-modal-header h2 {
+  margin: 0 0 6px;
+  font-size: 19px;
+}
+
+.client-devis-modal-header p {
+  margin: 0;
+  color: #77818d;
+  font-size: 12px;
+}
+
+.client-devis-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: #626d79;
+  background: #f1f3f5;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.client-devis-close:hover {
+  color: #d94343;
+  background: #fdeaea;
+}
+
+.client-devis-modal-content {
+  padding: 22px 24px 26px;
+}
+
+.client-devis-detail-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+  padding: 15px;
+  background: #f7f8fa;
+  border: 1px solid #edf0f3;
+  border-radius: 5px;
+}
+
+.client-devis-detail-top div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.client-devis-detail-top div span {
+  color: #77818d;
+  font-size: 11px;
+}
+
+.client-devis-detail-top div strong {
+  color: #087fca;
+  font-size: 16px;
+}
+
+.client-devis-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.client-devis-detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px;
+  border: 1px solid #edf0f3;
+  border-radius: 4px;
+}
+
+.client-devis-detail-item span {
+  color: #77818d;
+  font-size: 11px;
+}
+
+.client-devis-detail-item strong {
+  color: #29313d;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.client-devis-detail-block {
+  margin-top: 22px;
+}
+
+.client-devis-detail-block h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 15px;
+}
+
+.client-devis-detail-block > p {
+  margin: 0;
+  padding: 14px;
+  color: #4b5562;
+  background: #f7f8fa;
+  border: 1px solid #edf0f3;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.client-devis-replies {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.client-devis-reply {
+  padding: 14px;
+  background: #f7f8fa;
+  border: 1px solid #edf0f3;
+  border-left: 3px solid #087fca;
+  border-radius: 4px;
+}
+
+.client-devis-reply-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.client-devis-reply-heading strong {
+  color: #29313d;
+  font-size: 12px;
+}
+
+.client-devis-reply-heading span {
+  color: #929ba5;
+  font-size: 11px;
+}
+
+.client-devis-reply p {
+  margin: 0;
+  color: #4b5562;
+  font-size: 13px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.client-devis-no-data {
+  padding: 13px;
+  color: #929ba5 !important;
+  background: #f7f8fa;
+  border: 1px solid #edf0f3;
+  border-radius: 4px;
+  font-size: 12px !important;
+}
+
+.client-devis-history {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.client-devis-history-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.client-devis-history-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  color: #087fca;
+  background: #e3f2fc;
+  border-radius: 50%;
+}
+
+.client-devis-history-item strong {
+  font-size: 13px;
+}
+
+.client-devis-history-item p {
+  margin: 4px 0;
+  color: #77818d;
+  font-size: 12px;
+}
+
+.client-devis-history-item span {
+  color: #929ba5;
+  font-size: 11px;
+}
+
+.client-devis-modal-error {
+  margin: 20px;
+}
+
+@media (max-width: 700px) {
+  .client-devis-card {
+    padding: 15px;
+  }
+
+  .client-devis-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .client-devis-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .client-devis-modal-overlay {
+    padding: 10px;
+  }
+
+  .client-devis-modal-header,
+  .client-devis-modal-content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .client-devis-reply-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+
+.client-devis-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.client-devis-new-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  color: #fff;
+  background: #087fca;
+  border: none;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.client-devis-new-button:hover {
+  background: #05649f;
+}
+
+.client-devis-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 13px 15px;
+  color: #159b55;
+  background: #e5f6ec;
+  border: 1px solid #c8ead5;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.client-devis-success button {
+  display: flex;
+  margin-left: auto;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.client-devis-form {
+  padding: 22px 24px 24px;
+}
+
+.client-devis-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.client-devis-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.client-devis-form-full {
+  grid-column: 1 / -1;
+}
+
+.client-devis-form-group label {
+  color: #29313d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.client-devis-form-group input,
+.client-devis-form-group textarea {
+  width: 100%;
+  padding: 11px 12px;
+  color: #29313d;
+  background: #fff;
+  border: 1px solid #d9dee5;
+  border-radius: 4px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+.client-devis-form-group input:focus,
+.client-devis-form-group textarea:focus {
+  border-color: #087fca;
+  box-shadow: 0 0 0 2px rgba(8, 127, 202, 0.1);
+}
+
+.client-devis-form-group textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.client-devis-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #edf0f3;
+}
+
+.client-devis-cancel-button,
+.client-devis-submit-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.client-devis-cancel-button {
+  color: #4b5562;
+  background: #fff;
+  border: 1px solid #d9dee5;
+}
+
+.client-devis-submit-button {
+  color: #fff;
+  background: #087fca;
+  border: 1px solid #087fca;
+}
+
+.client-devis-submit-button:hover {
+  background: #05649f;
+}
+
+.client-devis-submit-button:disabled,
+.client-devis-cancel-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 700px) {
+  .client-devis-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .client-devis-new-button {
+    width: 100%;
+  }
+
+  .client-devis-form {
+    padding: 17px;
+  }
+
+  .client-devis-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .client-devis-form-full {
+    grid-column: auto;
+  }
+
+  .client-devis-form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .client-devis-form-actions button {
+    width: 100%;
+  }
+}

@@ -5,7 +5,7 @@
 ===================================================== */
 
 :root {
-  --admin-navy: #30343e;
+  --admin-navy: #0d0e11;
   --admin-navy-light: #087fca;
   --admin-navy-hover: #414754;
 
@@ -16,7 +16,7 @@
   --admin-background: #eef1f4;
   --admin-border: #d9dee5;
 
-  --admin-text: #29313d;
+  --admin-text: #1F2937;
   --admin-muted: #77818d;
 
   --admin-red: #d94343;

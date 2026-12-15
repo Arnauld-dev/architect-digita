@@ -1,6 +1,9 @@
 
 export const articles = [
-  {
+ 
+]
+
+{/**  {
     slug: 'transformation-digitale-entreprises-burundi',
     titre: 'La transformation digitale : un levier de croissance pour les entreprises au Burundi',
     date: '2026-12-13',
@@ -87,6 +90,5 @@ export const articles = [
       'L’utilisation de l’intelligence artificielle doit partir d’un besoin précis. Il est nécessaire de vérifier la qualité des résultats, de protéger les informations confidentielles et de conserver une supervision humaine pour les décisions importantes.',
       'Ces technologies ne remplacent pas automatiquement les compétences humaines. Elles peuvent plutôt devenir des outils complémentaires qui permettent aux équipes de gagner du temps sur certaines tâches.',
       'Pour profiter de ces possibilités, les entreprises doivent choisir des solutions adaptées, former leurs collaborateurs et évaluer régulièrement les résultats obtenus.'
-    ]
-  }
-]
+    ]*/}
+  

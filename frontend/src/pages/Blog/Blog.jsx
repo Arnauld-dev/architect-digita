@@ -10,7 +10,7 @@ function Blog() {
         titre="Nos Actualités"
         sousTitre="Restez informé avec ARCHITECH DIGITAL"
         description="Découvrez nos dernières nouvelles, nos projets, nos conseils et les évolutions de nos services."
-        image="/image/hero/actualites-banner.png"
+        image="/image/hero/actualites-banner.jpeg"
       />
       <section className="section">
         <div className="container">

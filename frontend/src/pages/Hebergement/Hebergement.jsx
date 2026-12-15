@@ -91,17 +91,7 @@ function Hebergement() {
       </div>
     </div>
 
-    <div className="hebergement-acces">
-      <a
-        href="https://www.lws.fr/"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="btn btn-primary"
-      >
-        <ExternalLink size={16} />
-        Accéder à LWS
-      </a>
-    </div>
+   
   </div>
 </section>
 

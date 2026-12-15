@@ -75,13 +75,7 @@ const [erreurOffres, setErreurOffres] = useState('')
               <div>
                 <h2>Qui sommes-nous ?</h2>
                 <p className="presentation-texte">{siteInfo.presentation}</p>
-                <div className="mvv">
-                  <div className="mvv-bloc">
-                    <Target size={22} />
-                    <div><h3>Mission</h3><p>{siteInfo.mission}</p></div>
-                  </div>
-
-                </div>
+               
               </div>
               <img
                 src="/image/presentation/presentation.jpeg"

@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Spatie\Permission\Models\Role;
+use Illuminate\Support\Facades\Auth;
 
 class UserManagementController extends Controller
 {
@@ -158,6 +159,40 @@ class UserManagementController extends Controller
     }
 
 
+/**
+ * Supprimer un utilisateur.
+ */
+public function destroy(User $user): JsonResponse
+{
+    // Empêcher la suppression de son propre compte
+    if (Auth::check() && Auth::id() == $user->id) {
+        return response()->json([
+            'message' => 'Vous ne pouvez pas supprimer votre propre compte.'
+        ], 422);
+    }
 
+    try {
+        DB::transaction(function () use ($user) {
+
+            // Supprimer les demandes de devis de cet utilisateur
+            DB::table('quote_requests')
+                ->where('user_id', $user->id)
+                ->delete();
+
+            // Supprimer le compte utilisateur
+            $user->delete();
+        });
+
+        return response()->json([
+            'message' => 'Utilisateur et ses demandes de devis supprimés avec succès.'
+        ]);
+
+    } catch (\Illuminate\Database\QueryException $e) {
+
+        return response()->json([
+            'message' => 'Impossible de supprimer cet utilisateur car certaines données sont encore associées à son compte.'
+        ], 422);
+    }
+}
     //
 }

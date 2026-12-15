@@ -145,7 +145,7 @@ function Inscription() {
         Quelques informations suffisent pour commencer.
       </p>
 
-      {message && <p className="alerte alerte-info">{message}</p>}
+     
 
       <form className="auth-form" onSubmit={envoyer} noValidate>
         <ChampForm

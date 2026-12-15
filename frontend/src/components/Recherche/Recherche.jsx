@@ -103,7 +103,7 @@ useEffect(() => {
                 type="search"
                 value={terme}
                 onChange={(e) => setTerme(e.target.value)}
-                placeholder="Rechercher une page, un service, une formation…"
+                placeholder="Rechercher une page, un service ..."
                 aria-label="Rechercher"
               />
             </div>

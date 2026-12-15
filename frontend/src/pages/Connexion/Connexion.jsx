@@ -119,7 +119,7 @@ function Connexion() {
         Suivez vos commandes, vos factures et vos demandes.
       </p>
 
-      {message && <p className="alerte alerte-info">{message}</p>}
+     
 
       <form className="auth-form" onSubmit={envoyer} noValidate>
         <ChampForm

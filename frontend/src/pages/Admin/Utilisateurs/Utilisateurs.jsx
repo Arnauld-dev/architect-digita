@@ -13,6 +13,7 @@ import {
   RefreshCw,
   AlertCircle,
   CheckCircle,
+   Trash2,
 } from 'lucide-react'
 import api from '../../../services/api.js'
 import './Utilisateurs.css'
@@ -132,6 +133,7 @@ export default function Utilisateurs() {
     })
     setModal('modification')
   }
+  
 
   const ouvrirDetails = async (user) => {
     setModal('details')
@@ -255,6 +257,33 @@ export default function Utilisateurs() {
     }
   }
 
+
+  const supprimerUtilisateur = async (user) => {
+  const confirmation = window.confirm(
+    `Voulez-vous vraiment supprimer le compte de ${user.name} ?`
+  )
+
+  if (!confirmation) return
+
+  setErreur('')
+  setMessage('')
+
+  try {
+    await api.delete(`/admin/users/${user.id}`)
+
+    setMessage('Utilisateur supprimé avec succès.')
+
+    // Recharger la liste des utilisateurs
+    await chargerUtilisateurs(pagination.current_page)
+
+  } catch (error) {
+    setErreur(
+      error.response?.data?.message ||
+      'Impossible de supprimer cet utilisateur.'
+    )
+  }
+}
+
   return (
     <div className="admin-users-page">
       <div className="users-page-header">
@@ -364,27 +393,35 @@ export default function Utilisateurs() {
 
                     <td>
                       <div className="users-actions">
-                        <button
-                          title="Voir les détails"
-                          onClick={() => ouvrirDetails(user)}
-                        >
-                          <Eye size={17} />
-                        </button>
+  <button
+    title="Voir les détails"
+    onClick={() => ouvrirDetails(user)}
+  >
+    <Eye size={17} />
+  </button>
 
-                        <button
-                          title="Modifier"
-                          onClick={() => ouvrirModification(user)}
-                        >
-                          <Pencil size={17} />
-                        </button>
+  <button
+    title="Modifier"
+    onClick={() => ouvrirModification(user)}
+  >
+    <Pencil size={17} />
+  </button>
 
-                        <button
-                          title="Modifier le rôle"
-                          onClick={() => ouvrirRole(user)}
-                        >
-                          <Shield size={17} />
-                        </button>
-                      </div>
+  <button
+    title="Modifier le rôle"
+    onClick={() => ouvrirRole(user)}
+  >
+    <Shield size={17} />
+  </button>
+
+  <button
+    title="Supprimer"
+    className="users-delete-button"
+    onClick={() => supprimerUtilisateur(user)}
+  >
+    <Trash2 size={17} />
+  </button>
+</div>
                     </td>
                   </tr>
                 ))}

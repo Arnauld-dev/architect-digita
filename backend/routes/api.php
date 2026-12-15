@@ -191,6 +191,7 @@ Route::middleware(['auth:sanctum', 'role:Super Administrateur'])
         Route::get('/users/{user}', [UserManagementController::class, 'show']);
         Route::post('/users', [UserManagementController::class, 'store']);
         Route::put('/users/{user}', [UserManagementController::class, 'update']);
+        Route::delete('/users/{user}', [UserManagementController::class, 'destroy']);
 
         Route::get('/roles', [UserManagementController::class, 'roles']);
         Route::put('/users/{user}/role', [UserManagementController::class, 'assignRole']);
